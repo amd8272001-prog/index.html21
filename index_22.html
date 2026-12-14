@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEYRA.in — Mega Shopping Marketplace (Real Product Photos Across All 16 Departments)</title>
+
+  <!-- Brand Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M18 18L32 48L46 18H38.5L32 33L25.5 18H18Z' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='15' r='4' fill='%232563EB'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Manrope & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-secondary: #F5F6F8;
+      --stage-gray: #F7F7F7;
+      --primary: #111827;
+      --primary-soft: #1F2937;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-tint: #EFF6FF;
+      --cta-yellow: #FFD814;
+      --cta-yellow-hover: #F7CA00;
+      --cta-orange: #FFA41C;
+      --text-body: #374151;
+      --text-muted: #565959;
+      --card-bg: #FFFFFF;
+      --border: #E5E7EB;
+      --success: #067D62;
+      --success-bg: #DCFCE7;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --danger: #B12704;
+      --danger-bg: #FEE2E2;
+      --star-color: #DE7921;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 6px 20px rgba(17, 24, 39, 0.07);
+      --font-head: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-main);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: 74px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-head {
+      font-family: var(--font-head);
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    button, input, select, textarea { font-family: var(--font-body); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeSlide 0.2s ease-out; }
+
+    /* Top Strip */
+    .top-strip {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      padding: 6px 14px;
+    }
+    .top-strip-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-strip button {
+      background: none;
+      border: none;
+      color: #E5E7EB;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .top-strip button:hover { color: #FFFFFF; }
+
+    /* Sticky Header */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-row {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+    .search-pill-wrap {
+      flex: 1;
+      min-width: 215px;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid #9CA3AF;
+      border-radius: 999px;
+      padding: 4px 8px 4px 12px;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+    }
+    .search-pill-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .search-pill-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      color: var(--primary);
+      background: transparent;
+      min-width: 80px;
+    }
+    .tool-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #F3F4F6;
+      color: #111827;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.16s;
+      flex-shrink: 0;
+    }
+    .tool-icon-btn:hover { background: #E5E7EB; }
+    .tool-icon-btn.listening {
+      background: var(--accent);
+      color: #FFFFFF;
+      animation: pulseRing 1.2s infinite;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .h-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .h-btn.cart {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .badge-num {
+      background: var(--cta-yellow);
+      color: #0F1111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Filter Chips Strip */
+    .filter-strip {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 8px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .filter-strip-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #D5D9D9;
+      background: #FFFFFF;
+      color: #0F1111;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .f-chip:hover, .f-chip.active {
+      background: #EDFDFF;
+      border-color: #007185;
+      color: #007185;
+      font-weight: 600;
+    }
+    .prime-check {
+      color: #00A8E1;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    /* Voice & Camera Assistant Modal */
+    .assistant-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .assistant-modal-bg.open { display: flex; }
+    .assistant-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      animation: fadeSlide 0.2s ease-out;
+    }
+    .voice-orb {
+      width: 68px;
+      height: 68px;
+      margin: 10px auto 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseRing 1.3s infinite;
+      cursor: pointer;
+    }
+    .quick-voice-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .qv-chip {
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+    .qv-chip:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+
+    /* Container & Visual Categories */
+    .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
+
+    .visual-cat-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .visual-cat-row::-webkit-scrollbar { display: none; }
+    .v-cat-card {
+      min-width: 98px;
+      flex-shrink: 0;
+      background: #F3F4F6;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 8px 8px 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .v-cat-card:hover, .v-cat-card.active {
+      border-color: #007185;
+      background: #EDFDFF;
+    }
+    .v-cat-thumb {
+      width: 60px;
+      height: 50px;
+      margin: 0 auto 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .v-cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .v-cat-card span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0F1111;
+      white-space: nowrap;
+    }
+
+    /* Hero Banner */
+    .promo-hero {
+      background: linear-gradient(135deg, #111827 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .promo-hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(19px, 3.2vw, 27px);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .promo-hero p { color: #D1D5DB; font-size: 12.5px; }
+
+    .sec-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-bar h2 { font-size: 18px; font-weight: 800; color: #0F1111; }
+
+    /* Amazon-Style Real Photo Studio Cards */
+    .amz-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .amz-list { grid-template-columns: 1fr; }
+    }
+
+    .amz-card {
+      display: flex;
+      background: #FFFFFF;
+      border: 1px solid #E7E7E7;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .amz-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .amz-img-pane {
+      width: 42%;
+      min-width: 144px;
+      max-width: 210px;
+      background: #F7F7F7;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .amz-img-pane img {
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.28s ease;
+    }
+    .amz-card:hover .amz-img-pane img { transform: scale(1.04); }
+
+    .cond-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(254, 243, 199, 0.96);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .amz-zoom-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #0F1111;
+    }
+    .amz-heart-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .amz-info-pane {
+      flex: 1;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .amz-sponsored {
+      font-size: 11px;
+      color: #565959;
+      margin-bottom: 2px;
+    }
+    .amz-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F1111;
+      line-height: 1.32;
+      margin-bottom: 3px;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .amz-title:hover { color: #C7511F; }
+    .amz-sub {
+      font-size: 11.5px;
+      color: #565959;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .amz-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #0F1111;
+      margin-bottom: 2px;
+    }
+    .amz-stars { color: var(--star-color); letter-spacing: 0.5px; font-size: 13px; }
+    .amz-bought { font-size: 11px; color: #565959; margin-bottom: 4px; }
+    .amz-price-block { margin-bottom: 3px; }
+    .amz-price-main { font-size: 20px; font-weight: 700; color: #0F1111; line-height: 1.1; }
+    .amz-price-main sup { font-size: 12px; font-weight: 600; }
+    .amz-mrp-line { font-size: 11.5px; color: #565959; margin-top: 2px; }
+    .amz-emi { font-size: 11px; color: #0F1111; margin-bottom: 2px; }
+    .amz-delivery { font-size: 11.5px; color: #0F1111; margin-bottom: 3px; }
+    .amz-colors { font-size: 11px; color: #007185; margin-bottom: 7px; }
+
+    .amz-btn-row { display: flex; gap: 7px; align-items: center; }
+    .btn-amz-yellow {
+      flex: 1;
+      background: var(--cta-yellow);
+      border: 1px solid #FCD200;
+      color: #0F1111;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-amz-yellow:hover { background: var(--cta-yellow-hover); }
+    .btn-amz-yellow:active { transform: scale(0.97); }
+    .btn-amz-orange {
+      background: var(--cta-orange);
+      border: 1px solid #FF8F00;
+      color: #0F1111;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Endless Scroll Loader & Top Button */
+    .scroll-loader {
+      text-align: center;
+      padding: 22px 12px;
+      color: #565959;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .spinner-dot {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #D5D9D9;
+      border-top-color: #007185;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .top-fab {
+      position: fixed;
+      bottom: 74px;
+      right: 14px;
+      background: #111827;
+      color: #FFFFFF;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 140;
+    }
+    .top-fab.show { display: flex; }
+
+    /* Panels, Forms, Tables */
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border-color: var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 840px) { .two-col { grid-template-columns: 1fr; } }
+
+    .tab-row { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-card span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-card h3 { font-size: 22px; font-weight: 800; margin-top: 4px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-secondary); color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; }
+
+    .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .st-approved { background: var(--success-bg); color: var(--success); }
+    .st-pending { background: var(--warning-bg); color: var(--warning); }
+    .st-rejected { background: var(--danger-bg); color: var(--danger); }
+
+    .pay-box { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+    .pay-box.selected { border-color: var(--accent); background: var(--accent-tint); }
+    .pay-box-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #CBD5E1; }
+    .pay-box.selected .pay-box-body { display: block; }
+
+    .upload-dropzone {
+      border: 2px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg-secondary);
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid #D5D9D9;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px 8px;
+      z-index: 150;
+    }
+    .bottom-bar button {
+      background: none;
+      border: none;
+      color: #0F1111;
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      padding: 2px 10px;
+    }
+    .bottom-bar button.active { color: #007185; font-weight: 700; }
+    .bottom-bar button.active::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 28px;
+      height: 3px;
+      background: #007185;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F1111;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s;
+      z-index: 500;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>VEYRA.in Mega Store &bull; NCERT, Books, Mobiles, Fashion, Beauty &amp; More &bull; Code <strong>VEYRA10</strong></span>
+      <div style="display:flex;gap:12px;">
+        <button onclick="switchView('seller')">🏪 Seller Dashboard</button>
+        <button onclick="switchView('admin')" style="color:#FFD814;">🛡️ Admin Panel</button>
+        <button onclick="switchView('track')">Track Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Amazon-Style Search Header -->
+  <header class="app-header">
+    <div class="header-row">
+      <button class="brand-mark" onclick="resetAllFilters()">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="14" fill="#111827"/>
+          <path d="M18 19L32 48L46 19H38.5L32 33.5L25.5 19H18Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="15" r="4" fill="#2563EB"/>
+        </svg>
+        <span class="font-head" style="font-size:19px;font-weight:800;color:#0F1111;">VEYRA<small style="font-size:12px;font-weight:600;color:#565959;">.in</small></span>
+      </button>
+
+      <div class="search-pill-wrap">
+        <span style="color:#0F1111;font-size:15px;">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search NCERT, Shoes, Shirts, Soap, Whey, Chairs..." oninput="handleSearch()" />
+        <button type="button" class="tool-icon-btn" id="camBtn" onclick="openCameraSearchModal()" title="Camera Visual Search">📷</button>
+        <button type="button" class="tool-icon-btn" id="micBtn" onclick="openVoiceAssistant()" title="Voice Search Assistant">🎙️</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="h-btn" onclick="switchView('wishlist')">♡ <span id="wishBadge">0</span></button>
+        <button class="h-btn cart" onclick="switchView('cart')">🛒 Cart <span class="badge-num" id="cartBadge">0</span></button>
+      </div>
+    </div>
+
+    <!-- Filter Chips Bar -->
+    <div class="filter-strip">
+      <div class="filter-strip-inner">
+        <button class="f-chip active" id="chip-All" onclick="filterByCategory('All', this)">☰ All Departments</button>
+        <button class="f-chip" id="chip-SecondHand" onclick="toggleSecondHandOnly(this)">♻️ Second Hand Books</button>
+        <button class="f-chip" onclick="toggleVerifiedOnly(this)"><span class="prime-check">✓prime</span> Verified</button>
+        <button class="f-chip" onclick="toggleUnder500(this)">Under ₹500</button>
+        <button class="f-chip" onclick="sortCatalog('popular', this)">Most Purchased</button>
+        <button class="f-chip" onclick="sortCatalog('lowHigh', this)">Price: Low to High</button>
+        <button class="f-chip" onclick="sortCatalog('highLow', this)">Price: High to Low</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VOICE ASSISTANT MODAL -->
+  <div class="assistant-modal-bg" id="voiceModal" onclick="if(event.target===this) closeVoiceModal()">
+    <div class="assistant-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>🎙️ Veyra Voice Assistant</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeVoiceModal()">✕</button>
+      </div>
+      <div class="voice-orb" id="voiceOrb" onclick="startSpeechRecognition()">🎙️</div>
+      <h3 id="voiceStatusHeading" style="font-size:16px;margin-bottom:4px;">Listening... Speak Now</h3>
+      <p id="voiceLiveTranscript" style="font-size:13px;color:var(--accent);min-height:20px;font-weight:600;">"NCERT Class 12 books", "Shoes", "Soap &amp; Shampoo"...</p>
+
+      <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="startSpeechRecognition('en-IN')">English (India)</button>
+        <button class="btn btn-outline btn-sm" onclick="startSpeechRecognition('hi-IN')">हिंदी (Hindi)</button>
+      </div>
+
+      <div style="text-align:left;margin-top:14px;">
+        <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">Tap a quick voice command:</span>
+        <div class="quick-voice-chips">
+          <button class="qv-chip" onclick="runVoiceCommand('NCERT Class 12')">NCERT Class 12</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Second Hand')">Second Hand Books</button>
+          <button class="qv-chip" onclick="runVoiceCommand('CAT MBA')">CAT &amp; MBA Books</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Shoes')">Shoes &amp; Slippers</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Shirts')">Men's Shirts &amp; Jeans</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Whey Protein')">Bodybuilding Powder</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Dry Fruits')">Dry Fruits &amp; Chocolates</button>
+          <button class="qv-chip" onclick="runVoiceCommand('Study Table')">Chairs &amp; Study Tables</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA VISUAL SEARCH MODAL -->
+  <div class="assistant-modal-bg" id="cameraModal" onclick="if(event.target===this) closeCameraModal()">
+    <div class="assistant-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>📷 Veyra Visual Camera Search</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeCameraModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">
+        Take a photo of any book, shoe, phone cover, shirt, or product — Veyra Lens will match similar items in our store.
+      </p>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('liveCamInput').click()">📸 Open Camera</button>
+        <button class="btn btn-outline" style="flex:1;" onclick="document.getElementById('galleryCamInput').click()">🖼️ Gallery Photo</button>
+        <input type="file" id="liveCamInput" accept="image/*" capture="environment" style="display:none;" onchange="processVisualSearchFile(event)" />
+        <input type="file" id="galleryCamInput" accept="image/*" style="display:none;" onchange="processVisualSearchFile(event)" />
+      </div>
+
+      <div id="visualPreviewArea" style="display:none;background:#F7F7F7;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px;">
+        <img id="visualPreviewImg" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:8px;margin-bottom:8px;" />
+        <div id="visualMatchResult" style="font-size:13px;font-weight:700;color:var(--primary);"></div>
+        <div id="visualMatchButtons" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HOMEPAGE / ENDLESS MARKETPLACE FEED -->
+  <main id="view-home" class="view active">
+    <div class="container">
+      <!-- Visual Category Strip (All 16 Departments with Real Photos) -->
+      <div class="visual-cat-row" id="visualCategoryRow"></div>
+
+      <!-- Promotional Banner -->
+      <div class="promo-hero">
+        <div>
+          <span style="background:rgba(255,216,20,0.18);color:#FFD814;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">ALL-IN-ONE INDIA MEGA STORE</span>
+          <h1 style="margin-top:8px;">Nursery–12 NCERT, Second-Hand Books, Mobiles, Fashion, Shoes, Beauty, Food &amp; Furniture</h1>
+          <p>Original Product Photography &bull; FREE Delivery by <strong id="heroDelDate" style="color:#FFFFFF;">Wed, 16 Dec</strong></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-amz-yellow" style="padding:10px 16px;" onclick="filterByCategory('Books & NCERT')">Books &amp; NCERT</button>
+          <button class="btn" style="background:rgba(255,255,255,0.14);color:#FFFFFF;" onclick="filterByCategory('Shoes & Slippers')">Shoes &amp; Slippers</button>
+        </div>
+      </div>
+
+      <!-- Results Header -->
+      <div class="sec-bar">
+        <h2 id="feedHeading">All Departments — Endless Catalog</h2>
+        <span id="resultCounter" style="font-size:12.5px;color:#565959;"></span>
+      </div>
+
+      <!-- Amazon-Style Real Photo Product List (Endless Scroll) -->
+      <div class="amz-list" id="mainProductFeed"></div>
+
+      <!-- Infinite Scroll Trigger -->
+      <div class="scroll-loader" id="infiniteSentinel">
+        <div class="spinner-dot"></div>
+        <span id="scrollStatusText">Scroll down for more products...</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. PRODUCT DETAILS PAGE -->
+  <section id="view-product" class="view">
+    <div class="container">
+      <button class="btn btn-outline btn-sm" onclick="switchView('home')" style="margin-bottom:12px;">← Back to Results</button>
+      <div class="panel" id="pdContentBox"></div>
+    </div>
+  </section>
+
+  <!-- 3. WISHLIST VIEW -->
+  <section id="view-wishlist" class="view">
+    <div class="container">
+      <div class="sec-bar"><h2>Your Saved Wishlist</h2></div>
+      <div class="amz-list" id="wishlistFeed"></div>
+    </div>
+  </section>
+
+  <!-- 4. CART & CHECKOUT -->
+  <section id="view-cart" class="view">
+    <div class="container">
+      <div class="two-col">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2>Shopping Cart</h2>
+            <button class="btn btn-outline btn-sm" onclick="switchView('home')">+ Continue Shopping</button>
+          </div>
+          <div id="cartItemsBox"></div>
+        </div>
+
+        <div class="panel" style="height:fit-content;">
+          <h3 style="margin-bottom:12px;">Order Summary</h3>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="couponCodeIn" placeholder="Coupon (VEYRA10)" style="flex:1;padding:9px;border:1px solid var(--border);border-radius:8px;text-transform:uppercase;" />
+            <button class="btn btn-primary" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span>Items Subtotal</span><span id="bSub">₹0</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span>Coupon Discount</span><span id="bDisc" style="color:var(--success);">-₹0</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span>Delivery</span><span id="bDel">FREE</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span>GST (18%)</span><span id="bGst">₹0</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
+            <span>Order Total</span><span id="bTot">₹0</span>
+          </div>
+          <button class="btn-amz-yellow" style="width:100%;margin-top:14px;padding:11px;font-size:14px;" onclick="if(cart.length) switchView('checkout'); else toast('Your cart is empty');">Proceed to Buy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-checkout" class="view">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">1. Delivery Address</h3>
+            <div class="form-grid">
+              <div class="field"><label>Full Name *</label><input type="text" id="chkName" placeholder="Recipient Name" /></div>
+              <div class="field"><label>Mobile Number *</label><input type="tel" id="chkPhone" placeholder="10-digit mobile" /></div>
+              <div class="field"><label>City *</label><input type="text" id="chkCity" placeholder="City" /></div>
+              <div class="field"><label>Pincode *</label><input type="text" id="chkPin" placeholder="6-digit Pincode" /></div>
+            </div>
+            <div class="field"><label>House No, Street, Area *</label><textarea id="chkAddr" rows="2" placeholder="Complete delivery address"></textarea></div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">2. Select Payment Method</h3>
+            <div class="pay-box selected" id="pay-Razorpay" onclick="choosePay('Razorpay')">
+              <strong>💳 Razorpay Gateway (UPI, Credit/Debit Card, Net Banking)</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Instant encrypted payment gateway checkout</p>
+              <div class="pay-box-body"><span style="font-size:12px;color:var(--accent);">✓ Supports GPay, PhonePe, Paytm, Visa, Mastercard, RuPay</span></div>
+            </div>
+            <div class="pay-box" id="pay-UPI" onclick="choosePay('UPI')">
+              <strong>📱 Direct UPI App Pay</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Pay directly via your installed UPI app</p>
+              <div class="pay-box-body">
+                <button type="button" class="btn btn-accent btn-sm" onclick="launchUpi()">⚡ Open UPI App</button>
+              </div>
+            </div>
+            <div class="pay-box" id="pay-COD" onclick="choosePay('COD')">
+              <strong>💵 Cash on Delivery / Pay on Delivery</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Pay in cash or UPI when parcel is delivered</p>
+              <div class="pay-box-body"><span style="font-size:12px;color:var(--success);">✓ Eligible for FREE doorstep delivery</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="height:fit-content;">
+          <h3 style="margin-bottom:10px;">Final Order Summary</h3>
+          <div id="chkItemsSummary" style="font-size:13px;margin-bottom:12px;"></div>
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px solid var(--border);padding-top:10px;">
+            <span>Total Payable</span><span id="chkGrandTotal">₹0</span>
+          </div>
+          <button class="btn-amz-yellow" style="width:100%;margin-top:14px;padding:12px;font-size:14px;" onclick="placeMarketplaceOrder()">Place Your Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CUSTOMER ACCOUNT & ORDER TRACKING -->
+  <section id="view-customer" class="view">
+    <div class="container">
+      <div id="custLoginBox" class="panel" style="max-width:430px;margin:10px auto;">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tCustIn" onclick="switchCustAuth('in')">Sign In</button>
+          <button class="tab-btn" id="tCustUp" onclick="switchCustAuth('up')">Create Account</button>
+        </div>
+        <div id="paneCustIn">
+          <div class="field"><label>Email</label><input type="email" id="inCEmail" value="buyer@veyra.in" /></div>
+          <div class="field"><label>Password</label><input type="password" id="inCPass" value="123456" /></div>
+          <button class="btn-amz-yellow" style="width:100%;padding:10px;" onclick="doCustLogin()">Sign In</button>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Demo Buyer: <strong>buyer@veyra.in</strong> / <strong>123456</strong></p>
+        </div>
+        <div id="paneCustUp" style="display:none;">
+          <div class="field"><label>Full Name *</label><input type="text" id="upCName" /></div>
+          <div class="field"><label>Email *</label><input type="email" id="upCEmail" /></div>
+          <div class="field"><label>Mobile *</label><input type="tel" id="upCPhone" /></div>
+          <div class="field"><label>Password *</label><input type="password" id="upCPass" /></div>
+          <button class="btn-amz-yellow" style="width:100%;padding:10px;" onclick="doCustSignup()">Create Account</button>
+        </div>
+      </div>
+
+      <div id="custAccountBox" class="panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 id="custNameHeading">Your Orders</h2>
+          <button class="btn btn-danger btn-sm" onclick="doCustLogout()">Sign Out</button>
+        </div>
+        <div id="custOrdersContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-track" class="view">
+    <div class="container">
+      <div class="panel" style="max-width:680px;margin:0 auto;">
+        <h2 style="margin-bottom:10px;">Track Your Package</h2>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="trackInputBox" placeholder="Order ID (e.g. VYR-2026-1001)" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;" />
+          <button class="btn btn-primary" onclick="renderOrderTrack()">Track</button>
+        </div>
+        <div id="trackOutputBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SELLER DASHBOARD -->
+  <section id="view-seller" class="view">
+    <div class="container">
+      <div id="sellerAuthPanel" class="panel" style="max-width:500px;margin:10px auto;">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tSelIn" onclick="switchSelAuth('in')">Seller Login</button>
+          <button class="tab-btn" id="tSelUp" onclick="switchSelAuth('up')">New Seller Registration</button>
+        </div>
+        <div id="paneSelIn">
+          <div class="field"><label>Seller Email</label><input type="email" id="inSEmail" value="seller@veyra.in" /></div>
+          <div class="field"><label>Password</label><input type="password" id="inSPass" value="123456" /></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="doSellerLogin()">Open Seller Central</button>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Demo Seller: <strong>seller@veyra.in</strong> / <strong>123456</strong></p>
+        </div>
+        <div id="paneSelUp" style="display:none;">
+          <div class="form-grid">
+            <div class="field"><label>Store Name *</label><input type="text" id="upSStore" placeholder="e.g. UrbanStyle India" /></div>
+            <div class="field"><label>Owner Name *</label><input type="text" id="upSOwner" /></div>
+            <div class="field"><label>Email *</label><input type="email" id="upSEmail" /></div>
+            <div class="field"><label>Mobile *</label><input type="tel" id="upSPhone" /></div>
+            <div class="field"><label>Payout UPI ID *</label><input type="text" id="upSUpi" placeholder="store@upi" /></div>
+            <div class="field"><label>Password *</label><input type="password" id="upSPass" /></div>
+          </div>
+          <button class="btn btn-accent" style="width:100%;" onclick="doSellerSignup()">Register Seller Account</button>
+        </div>
+      </div>
+
+      <div id="sellerWorkPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 id="selStoreTitle">Seller Central</h2>
+            <p id="selStatusLine" style="font-size:12.5px;"></p>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="doSellerLogout()">Logout</button>
+        </div>
+        <div class="kpi-grid" id="selKpiGrid"></div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchSelTab('add', this)">+ Add Product &amp; Upload Photo</button>
+          <button class="tab-btn" onclick="switchSelTab('list', this)">My Products</button>
+          <button class="tab-btn" onclick="switchSelTab('orders', this)">Manage Orders</button>
+          <button class="tab-btn" onclick="switchSelTab('earnings', this)">Earnings &amp; Payouts</button>
+        </div>
+        <div id="selTab-add"></div>
+        <div id="selTab-list" style="display:none;"></div>
+        <div id="selTab-orders" style="display:none;"></div>
+        <div id="selTab-earnings" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ADMIN DASHBOARD -->
+  <section id="view-admin" class="view">
+    <div class="container">
+      <div id="admLockCard" class="panel" style="max-width:400px;margin:20px auto;text-align:center;">
+        <h2 style="margin-bottom:6px;">🛡️ Marketplace Admin</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Default PIN: <strong>1234</strong></p>
+        <input type="password" id="admPinBox" inputmode="numeric" placeholder="1234" onkeydown="if(event.key==='Enter') unlockAdm()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;text-align:center;font-size:18px;margin-bottom:10px;" />
+        <button class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="unlockAdm()">Unlock Admin Panel</button>
+        <button class="btn btn-outline btn-sm" style="width:100%;" onclick="resetAdmPin()">Reset PIN to 1234</button>
+      </div>
+
+      <div id="admMainCard" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2>Admin Control Center</h2>
+          <button class="btn btn-outline btn-sm" onclick="admOpen=false;renderAdmin();">Lock</button>
+        </div>
+        <div class="kpi-grid" id="admKpiGrid"></div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchAdmTab('sellers', this)">Approve Sellers</button>
+          <button class="tab-btn" onclick="switchAdmTab('products', this)">Approve Products</button>
+          <button class="tab-btn" onclick="switchAdmTab('comm', this)">Commission &amp; Razorpay</button>
+          <button class="tab-btn" onclick="switchAdmTab('orders', this)">All Orders</button>
+          <button class="tab-btn" onclick="switchAdmTab('cloud', this)">☁️ Connect Firebase DB</button>
+        </div>
+        <div id="admTab-sellers"></div>
+        <div id="admTab-products" style="display:none;"></div>
+        <div id="admTab-comm" style="display:none;"></div>
+        <div id="admTab-orders" style="display:none;"></div>
+        <div id="admTab-cloud" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <button class="top-fab" id="topFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-bar">
+    <button id="bNav-home" class="active" onclick="switchView('home')"><span style="font-size:18px;">🏠</span>Home</button>
+    <button id="bNav-customer" onclick="switchView('customer')"><span style="font-size:18px;">👤</span>You</button>
+    <button id="bNav-seller" onclick="switchView('seller')"><span style="font-size:18px;">🏪</span>Seller</button>
+    <button id="bNav-cart" onclick="switchView('cart')">
+      <span style="font-size:18px;position:relative;">🛒<strong id="bottomCartCnt" style="position:absolute;top:-4px;right:-10px;background:var(--cta-yellow);color:#0F1111;font-size:10px;padding:0 5px;border-radius:999px;">0</strong></span>
+      Cart
+    </button>
+    <button id="bNav-admin" onclick="switchView('admin')"><span style="font-size:18px;">☰</span>Admin</button>
+  </nav>
+
+  <div class="toast" id="toast">Added to Cart</div>
+
+  <script>
+    /* =====================================================================
+       1. SAFE STORAGE + PURE JS SHA-256 + DELIVERY DATE
+       ===================================================================== */
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function sha256Pure(str) {
+      const utf8 = unescape(encodeURIComponent(String(str)));
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const mp = Math.pow, mw = mp(2, 32);
+      let i, j, res = '', words = [], bitLen = utf8.length * 8, h = [], k = [], pc = 0, comp = {};
+      for (let c = 2; pc < 64; c++) {
+        if (!comp[c]) {
+          for (i = 0; i < 313; i += c) comp[i] = c;
+          h[pc] = (mp(c, 0.5) * mw) | 0;
+          k[pc++] = (mp(c, 1 / 3) * mw) | 0;
+        }
+      }
+      let pad = utf8 + '\x80';
+      while ((pad.length % 64) - 56) pad += '\x00';
+      for (i = 0; i < pad.length; i++) {
+        j = pad.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (bitLen / mw) | 0;
+      words[words.length] = bitLen;
+      for (j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16)), oh = h;
+        h = h.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2], a = h[0], e = h[4];
+          const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ (~e & h[6])) + k[i] +
+            (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h = [(t1 + t2) | 0].concat(h);
+          h[4] = (h[4] + t1) | 0;
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          res += (b < 16 ? 0 : '') + b.toString(16);
+        }
+      }
+      return res;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    function getDeliveryDateText() {
+      const d = new Date(Date.now() + 2 * 86400000);
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+    }
+    const DELIVERY_STR = getDeliveryDateText();
+    document.getElementById("heroDelDate").textContent = DELIVERY_STR;
+
+    /* Clean fallback only if a photo ever fails offline */
+    function handleImgFallback(imgEl, altUrl) {
+      if (altUrl && imgEl.src !== altUrl) {
+        imgEl.src = altUrl;
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85";
+    }
+
+    /* =====================================================================
+       2. MEGA CATALOG DATA (104 REAL-PHOTO PRODUCTS — 100% NAME MATCHED)
+       ===================================================================== */
+    const DEFAULT_PIN_HASH = sha256Pure("1234");
+    const DEMO_PASS_HASH = sha256Pure("123456");
+
+    const DEFAULT_CFG = {
+      commissionPercent: 10,
+      gstPercent: 18,
+      freeDeliveryAbove: 499,
+      deliveryCharge: 49,
+      upiId: "veyra@upi",
+      razorpayKey: "",
+      adminPinHash: DEFAULT_PIN_HASH,
+      firebaseConfig: null
+    };
+
+    const INITIAL_SELLERS = [
+      {
+        id: "SEL-101",
+        storeName: "Veyra Official Store",
+        ownerName: "Mohd Salman",
+        email: "seller@veyra.in",
+        phone: "9876543210",
+        upi: "veyra@upi",
+        passwordHash: DEMO_PASS_HASH,
+        status: "Approved",
+        joinedAt: "2026-12-01"
+      }
+    ];
+
+    const INITIAL_CUSTOMERS = [
+      {
+        id: "CUST-101",
+        name: "Aarav Sharma",
+        email: "buyer@veyra.in",
+        phone: "9876500001",
+        passwordHash: DEMO_PASS_HASH
+      }
+    ];
+
+    const INITIAL_PRODUCTS = [{"id": 4001, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "My First Nursery All-in-One Alphabet, Numbers & Rhymes Picture Book", "subtitle": "Nursery, LKG & UKG Wipe-Clean Illustrated Early Learning Book", "category": "Books & NCERT", "condition": "New", "keywords": "nursery lkg ukg kids school book", "price": 199, "mrp": 350, "rating": 4.7, "reviewsCount": "14.2K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 31, "status": "Approved", "images": ["https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=85"], "description": "Nursery, LKG & UKG Wipe-Clean Illustrated Early Learning Book. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4002, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 1 to Class 5 Primary School Complete Olympiad & Grammar Combo", "subtitle": "English, Maths, EVS & General Knowledge Workbooks (Set of 4)", "category": "Books & NCERT", "condition": "New", "keywords": "class 1 2 3 4 5 primary school book", "price": 449, "mrp": 799, "rating": 4.5, "reviewsCount": "8.1K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 32, "status": "Approved", "images": ["https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85"], "description": "English, Maths, EVS & General Knowledge Workbooks (Set of 4). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4003, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 6, 7 & 8 NCERT Mathematics & Science Complete Set (6 Books)", "subtitle": "Latest Rationalised NCERT Syllabus English Medium Textbooks", "category": "Books & NCERT", "condition": "New", "keywords": "class 6 7 8 ncert maths science book", "price": 540, "mrp": 650, "rating": 4.6, "reviewsCount": "11.4K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 33, "status": "Approved", "images": ["https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=85"], "description": "Latest Rationalised NCERT Syllabus English Medium Textbooks. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4004, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 9 NCERT All Subjects Complete Box Set (Maths, Science, SST, English)", "subtitle": "Official NCERT Latest Edition Textbooks for CBSE Class 9", "category": "Books & NCERT", "condition": "New", "keywords": "class 9 ncert all subjects book", "price": 680, "mrp": 820, "rating": 4.6, "reviewsCount": "15.8K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 34, "status": "Approved", "images": ["https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=85"], "description": "Official NCERT Latest Edition Textbooks for CBSE Class 9. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4005, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 10 NCERT Complete Board Exam Set + Exemplar (Maths & Science)", "subtitle": "Latest CBSE Class 10 NCERT Textbooks Combo", "category": "Books & NCERT", "condition": "New", "keywords": "class 10 ncert board exam book", "price": 790, "mrp": 950, "rating": 4.7, "reviewsCount": "28.3K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 35, "status": "Approved", "images": ["https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85"], "description": "Latest CBSE Class 10 NCERT Textbooks Combo. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4006, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 11 NCERT Physics, Chemistry & Mathematics (PCM) Set", "subtitle": "Part 1 & Part 2 Complete Science Stream Textbooks", "category": "Books & NCERT", "condition": "New", "keywords": "class 11 ncert physics chemistry maths pcm", "price": 890, "mrp": 1080, "rating": 4.6, "reviewsCount": "19.2K", "boughtText": "7K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 36, "status": "Approved", "images": ["https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=85"], "description": "Part 1 & Part 2 Complete Science Stream Textbooks. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4007, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 12 NCERT Physics, Chemistry, Biology & Maths Complete Set", "subtitle": "Latest CBSE Class 12 Board & NEET/JEE Foundation NCERT Books", "category": "Books & NCERT", "condition": "New", "keywords": "class 12 ncert physics chemistry biology maths", "price": 995, "mrp": 1250, "rating": 4.7, "reviewsCount": "31.5K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 37, "status": "Approved", "images": ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=85"], "description": "Latest CBSE Class 12 Board & NEET/JEE Foundation NCERT Books. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4008, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Class 11 & 12 Commerce NCERT Accountancy, Business Studies & Economics", "subtitle": "Complete CBSE Commerce Stream NCERT Textbook Bundle", "category": "Books & NCERT", "condition": "New", "keywords": "class 11 12 commerce accountancy economics business studies", "price": 740, "mrp": 920, "rating": 4.6, "reviewsCount": "9.4K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 38, "status": "Approved", "images": ["https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=85"], "description": "Complete CBSE Commerce Stream NCERT Textbook Bundle. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4009, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Indian Polity by M. Laxmikanth (7th Edition) — UPSC & Govt Exams", "subtitle": "Essential Civil Services, State PCS & Govt Exam Reference Book", "category": "Books & NCERT", "condition": "New", "keywords": "govt exam upsc polity laxmikanth competitive", "price": 699, "mrp": 950, "rating": 4.8, "reviewsCount": "44.1K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 39, "status": "Approved", "images": ["https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=85"], "description": "Essential Civil Services, State PCS & Govt Exam Reference Book. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4010, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Quantitative Aptitude for Competitive Exams by R.S. Aggarwal", "subtitle": "Complete Maths Guide for SSC CGL, CHSL, Banking IBPS & Railways", "category": "Books & NCERT", "condition": "New", "keywords": "govt exam ssc cgl banking railway rs aggarwal competitive", "price": 549, "mrp": 895, "rating": 4.5, "reviewsCount": "36.2K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 40, "status": "Approved", "images": ["https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85"], "description": "Complete Maths Guide for SSC CGL, CHSL, Banking IBPS & Railways. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4011, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Concepts of Physics Vol 1 & 2 by H.C. Verma — IIT JEE & NEET", "subtitle": "Complete JEE Main, JEE Advanced & NEET Physics Combo", "category": "Books & NCERT", "condition": "New", "keywords": "iit jee neet hc verma physics competitive", "price": 849, "mrp": 1060, "rating": 4.8, "reviewsCount": "52.4K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 41, "status": "Approved", "images": ["https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=85"], "description": "Complete JEE Main, JEE Advanced & NEET Physics Combo. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4012, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "How to Prepare for Quantitative Aptitude for CAT & MBA by Arun Sharma", "subtitle": "10th Edition Complete MBA Entrance CAT, XAT, SNAP & NMAT Guide", "category": "Books & NCERT", "condition": "New", "keywords": "mba cat arun sharma quant dilr varc competitive", "price": 679, "mrp": 925, "rating": 4.6, "reviewsCount": "18.7K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 42, "status": "Approved", "images": ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=85"], "description": "10th Edition Complete MBA Entrance CAT, XAT, SNAP & NMAT Guide. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4013, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "CAT MBA Logical Reasoning & Data Interpretation (DILR) + VARC Combo", "subtitle": "Complete IIM MBA Entrance Preparation Set with Mock Papers", "category": "Books & NCERT", "condition": "New", "keywords": "mba cat iim dilr varc competitive", "price": 899, "mrp": 1350, "rating": 4.6, "reviewsCount": "11.2K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 43, "status": "Approved", "images": ["https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=85"], "description": "Complete IIM MBA Entrance Preparation Set with Mock Papers. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4014, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "[Second Hand] Class 12 NCERT PCM + English Full Set (Good Condition)", "subtitle": "Verified Pre-Owned Clean Pages, Minimal Pencil Marks — Save 55%", "category": "Books & NCERT", "condition": "Second Hand", "keywords": "second hand old book class 12 ncert pcm", "price": 399, "mrp": 950, "rating": 4.5, "reviewsCount": "4.2K", "boughtText": "1K+ bought in past month", "colorsText": "♻️ Pre-Owned Verified • Save 55%", "stock": 44, "status": "Approved", "images": ["https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85"], "description": "Verified Pre-Owned Clean Pages, Minimal Pencil Marks — Save 55%. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4015, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "[Second Hand] Class 10 NCERT All Subjects + RD Sharma Maths Combo", "subtitle": "Pre-Owned Student Edition, Intact Binding, Fast Delivery", "category": "Books & NCERT", "condition": "Second Hand", "keywords": "second hand old book class 10 ncert rd sharma", "price": 349, "mrp": 899, "rating": 4.4, "reviewsCount": "5.6K", "boughtText": "2K+ bought in past month", "colorsText": "♻️ Pre-Owned Verified • Save 55%", "stock": 45, "status": "Approved", "images": ["https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=85"], "description": "Pre-Owned Student Edition, Intact Binding, Fast Delivery. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4016, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "[Second Hand] CAT MBA Arun Sharma Quant + DILR Pre-Owned Set", "subtitle": "Verified Pre-Owned MBA Entrance Prep Books — Half Price", "category": "Books & NCERT", "condition": "Second Hand", "keywords": "second hand old book cat mba arun sharma", "price": 379, "mrp": 950, "rating": 4.6, "reviewsCount": "3.1K", "boughtText": "900+ bought in past month", "colorsText": "♻️ Pre-Owned Verified • Save 55%", "stock": 46, "status": "Approved", "images": ["https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=85"], "description": "Verified Pre-Owned MBA Entrance Prep Books — Half Price. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4017, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "[Second Hand] IIT JEE H.C. Verma Vol 1 & 2 + Arihant Chemistry Set", "subtitle": "Pre-Owned Engineering Entrance Combo in Clean Condition", "category": "Books & NCERT", "condition": "Second Hand", "keywords": "second hand old book iit jee hc verma", "price": 429, "mrp": 1100, "rating": 4.5, "reviewsCount": "3.9K", "boughtText": "1K+ bought in past month", "colorsText": "♻️ Pre-Owned Verified • Save 55%", "stock": 47, "status": "Approved", "images": ["https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=85"], "description": "Pre-Owned Engineering Entrance Combo in Clean Condition. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4018, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "[Second Hand] SSC CGL & Govt Exam Lucent GK + RS Aggarwal Combo", "subtitle": "Pre-Owned Competitive Exam Preparation Books", "category": "Books & NCERT", "condition": "Second Hand", "keywords": "second hand old book govt exam ssc lucent", "price": 279, "mrp": 750, "rating": 4.4, "reviewsCount": "6.4K", "boughtText": "2K+ bought in past month", "colorsText": "♻️ Pre-Owned Verified • Save 55%", "stock": 48, "status": "Approved", "images": ["https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=85"], "description": "Pre-Owned Competitive Exam Preparation Books. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4019, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "OnePlus Nord CE4 5G (8GB RAM, 128GB, Celadon Marble)", "subtitle": "Snapdragon 7 Gen 3, 100W SUPERVOOC Charger, 5500mAh Battery", "category": "Mobiles & Covers", "condition": "New", "keywords": "mobile smartphone 5g oneplus", "price": 24999, "mrp": 27999, "rating": 4.5, "reviewsCount": "12.4K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 49, "status": "Approved", "images": ["https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=85"], "description": "Snapdragon 7 Gen 3, 100W SUPERVOOC Charger, 5500mAh Battery. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4020, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Samsung Galaxy M35 5G (Thunder Grey, 8GB, 128GB)", "subtitle": "120Hz Super AMOLED Display, 6000mAh Monster Battery", "category": "Mobiles & Covers", "condition": "New", "keywords": "mobile smartphone 5g samsung", "price": 19999, "mrp": 24499, "rating": 4.4, "reviewsCount": "8.9K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 50, "status": "Approved", "images": ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=85"], "description": "120Hz Super AMOLED Display, 6000mAh Monster Battery. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4021, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Realme Narzo 70 Turbo 5G (Turbo Yellow, 6GB, 128GB)", "subtitle": "Dimensity 7300 Energy 5G, 120Hz OLED Esports Display", "category": "Mobiles & Covers", "condition": "New", "keywords": "mobile smartphone 5g realme", "price": 16999, "mrp": 20999, "rating": 4.3, "reviewsCount": "6.7K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 51, "status": "Approved", "images": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=85"], "description": "Dimensity 7300 Energy 5G, 120Hz OLED Esports Display. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4022, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Apple iPhone 15 (128 GB) - Black Titanium Finish", "subtitle": "Dynamic Island, 48MP Main Camera, A16 Bionic Chip", "category": "Mobiles & Covers", "condition": "New", "keywords": "mobile iphone 15 apple", "price": 65999, "mrp": 79900, "rating": 4.7, "reviewsCount": "22.8K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 52, "status": "Approved", "images": ["https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=85"], "description": "Dynamic Island, 48MP Main Camera, A16 Bionic Chip. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4023, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Veyra Armor Shockproof Matte Translucent Back Phone Cover", "subtitle": "Raised Camera Bump Protection for iPhone, Samsung, OnePlus & Realme", "category": "Mobiles & Covers", "condition": "New", "keywords": "phone cover mobile back case shockproof", "price": 199, "mrp": 599, "rating": 4.5, "reviewsCount": "18.4K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 53, "status": "Approved", "images": ["https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=85"], "description": "Raised Camera Bump Protection for iPhone, Samsung, OnePlus & Realme. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4024, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Liquid Silicone Soft Microfiber Lined MagSafe Phone Cover", "subtitle": "Anti-Scratch Grip Back Case with Magnetic Wireless Charging Ring", "category": "Mobiles & Covers", "condition": "New", "keywords": "phone cover magsafe silicone case", "price": 299, "mrp": 799, "rating": 4.6, "reviewsCount": "11.2K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 54, "status": "Approved", "images": ["https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=85"], "description": "Anti-Scratch Grip Back Case with Magnetic Wireless Charging Ring. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4025, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "9H Edge-to-Edge Tempered Glass Screen Protector (Pack of 2)", "subtitle": "Anti-Fingerprint Oleophobic Coating with Easy Alignment Frame", "category": "Mobiles & Covers", "condition": "New", "keywords": "tempered glass screen guard mobile", "price": 179, "mrp": 499, "rating": 4.4, "reviewsCount": "24.1K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 20, "status": "Approved", "images": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=85"], "description": "Anti-Fingerprint Oleophobic Coating with Easy Alignment Frame. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4026, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "JLab JBuds LUX ANC Headphones - Over Ear Wireless", "subtitle": "Over Ear Wireless Headphones with 70H Playtime & Hybrid ANC", "category": "Electronics & Audio", "condition": "New", "keywords": "headphones wireless anc over ear", "price": 3999, "mrp": 7799, "rating": 4.5, "reviewsCount": "9.7K", "boughtText": "200+ bought in past month", "colorsText": "+3 other options/variants", "stock": 21, "status": "Approved", "images": ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=85"], "description": "Over Ear Wireless Headphones with 70H Playtime & Hybrid ANC. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4027, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "boAt Nirvana Ion ANC True Wireless Earbuds (Crystal Black)", "subtitle": "32dB Active Noise Cancellation, 120H Playback, Quad Mic ENx", "category": "Electronics & Audio", "condition": "New", "keywords": "earbuds tws wireless anc", "price": 1799, "mrp": 7990, "rating": 4.3, "reviewsCount": "24.5K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 22, "status": "Approved", "images": ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85"], "description": "32dB Active Noise Cancellation, 120H Playback, Quad Mic ENx. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4028, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "OnePlus Bullets Wireless Z2 ANC Bluetooth Neckband Earphones", "subtitle": "45dB Hybrid ANC, 12.4mm Bass Drivers, 28H Battery, 10-Min Fast Charge", "category": "Electronics & Audio", "condition": "New", "keywords": "neckband bluetooth earphones wireless", "price": 1899, "mrp": 2499, "rating": 4.5, "reviewsCount": "41.8K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 23, "status": "Approved", "images": ["https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=85"], "description": "45dB Hybrid ANC, 12.4mm Bass Drivers, 28H Battery, 10-Min Fast Charge. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4029, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Realme Buds Wireless 3 Neo Bluetooth Neckband (32H Playback)", "subtitle": "13.4mm Dynamic Bass Boost Driver, IP55 Dust & Water Resistant", "category": "Electronics & Audio", "condition": "New", "keywords": "neckband earphones bluetooth", "price": 1199, "mrp": 1999, "rating": 4.4, "reviewsCount": "19.3K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 24, "status": "Approved", "images": ["https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=85"], "description": "13.4mm Dynamic Bass Boost Driver, IP55 Dust & Water Resistant. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4030, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "JBL Flip 6 Wireless Portable Bluetooth Speaker (IP67 Waterproof)", "subtitle": "Pro Sound with Deep Bass Racetrack Driver, 12H Playtime", "category": "Electronics & Audio", "condition": "New", "keywords": "speaker bluetooth portable jbl", "price": 8999, "mrp": 13999, "rating": 4.6, "reviewsCount": "18.2K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 25, "status": "Approved", "images": ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85"], "description": "Pro Sound with Deep Bass Racetrack Driver, 12H Playtime. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4031, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "boAt Stone 352 10W RMS Portable Wireless Bluetooth Speaker", "subtitle": "IPX7 Water Resistance, TWS Pairing, 12H Non-Stop Music", "category": "Electronics & Audio", "condition": "New", "keywords": "speaker portable bluetooth boat", "price": 1399, "mrp": 3490, "rating": 4.4, "reviewsCount": "32.6K", "boughtText": "9K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 26, "status": "Approved", "images": ["https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=85"], "description": "IPX7 Water Resistance, TWS Pairing, 12H Non-Stop Music. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4032, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "ASUS Vivobook 15 Thin & Light Laptop (Core i5 13th Gen, 16GB)", "subtitle": "512GB NVMe SSD, 15.6\" FHD Anti-Glare Display, Windows 11", "category": "Electronics & Audio", "condition": "New", "keywords": "laptop computer asus", "price": 48990, "mrp": 69990, "rating": 4.4, "reviewsCount": "6.3K", "boughtText": "800+ bought in past month", "colorsText": "+3 other options/variants", "stock": 27, "status": "Approved", "images": ["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=85"], "description": "512GB NVMe SSD, 15.6\" FHD Anti-Glare Display, Windows 11. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4033, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Duracell Alkaline AA & AAA Pencil Batteries Combo (Pack of 16)", "subtitle": "10-Year Leak-Free Shelf Life for Remotes, Clocks, Toys & Trimmers", "category": "Lights & Batteries", "condition": "New", "keywords": "batteries aa aaa duracell cell", "price": 399, "mrp": 560, "rating": 4.7, "reviewsCount": "38.4K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 28, "status": "Approved", "images": ["https://images.unsplash.com/photo-1619641805634-98e5c0e8321c?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=85"], "description": "10-Year Leak-Free Shelf Life for Remotes, Clocks, Toys & Trimmers. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4034, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Panasonic Eneloop 2000mAh Rechargeable AA Batteries + Smart Charger", "subtitle": "Up to 2100 Recharge Cycles, Pre-Charged Ready to Use", "category": "Lights & Batteries", "condition": "New", "keywords": "rechargeable batteries charger cell", "price": 1299, "mrp": 1799, "rating": 4.6, "reviewsCount": "14.2K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 29, "status": "Approved", "images": ["https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1619641805634-98e5c0e8321c?auto=format&fit=crop&w=600&q=85"], "description": "Up to 2100 Recharge Cycles, Pre-Charged Ready to Use. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4035, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Wipro 12W Rechargeable Emergency LED Bulb (4-Hour Battery Backup)", "subtitle": "Automatic Power-Cut Inverter Bulb for Study & Home (Cool Day Light)", "category": "Lights & Batteries", "condition": "New", "keywords": "lights led bulb emergency light", "price": 349, "mrp": 650, "rating": 4.4, "reviewsCount": "29.1K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 30, "status": "Approved", "images": ["https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=85"], "description": "Automatic Power-Cut Inverter Bulb for Study & Home (Cool Day Light). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4036, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "10-Metre Warm White Copper LED Fairy String Lights (Plug-In)", "subtitle": "8 Lighting Modes for Bedroom Decor & Study Table", "category": "Lights & Batteries", "condition": "New", "keywords": "lights fairy string decor led", "price": 199, "mrp": 499, "rating": 4.5, "reviewsCount": "21.7K", "boughtText": "9K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 31, "status": "Approved", "images": ["https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=85"], "description": "8 Lighting Modes for Bedroom Decor & Study Table. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4037, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Rechargeable Touch-Control LED Study Table Lamp with Pen Holder", "subtitle": "3 Color Modes, Eye-Care Diffused Light, Flexible 360° Gooseneck", "category": "Lights & Batteries", "condition": "New", "keywords": "lights study table lamp led", "price": 449, "mrp": 999, "rating": 4.4, "reviewsCount": "16.5K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 32, "status": "Approved", "images": ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=85"], "description": "3 Color Modes, Eye-Care Diffused Light, Flexible 360° Gooseneck. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4038, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Nike Revolution 7 Road Running Shoes (University Red)", "subtitle": "Plush Foam Midsole, Breathable Mesh Upper, High-Traction Outsole", "category": "Shoes & Slippers", "condition": "New", "keywords": "shoes running nike sports", "price": 3195, "mrp": 3695, "rating": 4.5, "reviewsCount": "11.4K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 33, "status": "Approved", "images": ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=85"], "description": "Plush Foam Midsole, Breathable Mesh Upper, High-Traction Outsole. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4039, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Veyra AeroMax Air Cushion Running & Gym Sneakers", "subtitle": "Memory Foam Insole, Ultra-Lightweight 230g Knit Construction", "category": "Shoes & Slippers", "condition": "New", "keywords": "shoes sneakers running gym", "price": 1299, "mrp": 2999, "rating": 4.4, "reviewsCount": "7.9K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 34, "status": "Approved", "images": ["https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=85"], "description": "Memory Foam Insole, Ultra-Lightweight 230g Knit Construction. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4040, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Adidas Stan Smith Classic White Court Sneakers", "subtitle": "Minimalist Upper, Perforated 3-Stripes, Rubber Cupsole", "category": "Shoes & Slippers", "condition": "New", "keywords": "shoes white sneakers adidas", "price": 4999, "mrp": 7999, "rating": 4.6, "reviewsCount": "9.2K", "boughtText": "900+ bought in past month", "colorsText": "+3 other options/variants", "stock": 35, "status": "Approved", "images": ["https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=85"], "description": "Minimalist Upper, Perforated 3-Stripes, Rubber Cupsole. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4041, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Bata Men's Classic Tan Derby Formal Leather Shoes", "subtitle": "Cushioned Footbed, Slip-Resistant TPR Sole for Office & Weddings", "category": "Shoes & Slippers", "condition": "New", "keywords": "shoes formal leather office", "price": 1499, "mrp": 2499, "rating": 4.3, "reviewsCount": "6.4K", "boughtText": "1K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 36, "status": "Approved", "images": ["https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=85"], "description": "Cushioned Footbed, Slip-Resistant TPR Sole for Office & Weddings. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4042, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Puma Divecat V2 Lite Soft EVA Sliders & Bath Slippers", "subtitle": "Water-Resistant Dual-Density Foam Flip-Flops for Home & Outdoor", "category": "Shoes & Slippers", "condition": "New", "keywords": "slippers sliders flip flops sandals", "price": 699, "mrp": 1499, "rating": 4.4, "reviewsCount": "19.8K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 37, "status": "Approved", "images": ["https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=600&q=85"], "description": "Water-Resistant Dual-Density Foam Flip-Flops for Home & Outdoor. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4043, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Doctor Extra Soft Orthopedic Acupressure Home Slippers", "subtitle": "Ultra-Soft Cushioned Sole for Heel Pain Relief & Daily Indoor Walk", "category": "Shoes & Slippers", "condition": "New", "keywords": "slippers soft orthopedic chappal", "price": 349, "mrp": 699, "rating": 4.4, "reviewsCount": "27.4K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 38, "status": "Approved", "images": ["https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=85"], "description": "Ultra-Soft Cushioned Sole for Heel Pain Relief & Daily Indoor Walk. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4044, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Crocs Bayaband Lightweight Clogs & Sandals (Navy)", "subtitle": "Water-Friendly Croslite Foam with Pivoting Heel Straps", "category": "Shoes & Slippers", "condition": "New", "keywords": "slippers clogs sandals crocs", "price": 2495, "mrp": 3995, "rating": 4.5, "reviewsCount": "21.3K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 39, "status": "Approved", "images": ["https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=85"], "description": "Water-Friendly Croslite Foam with Pivoting Heel Straps. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4045, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Allen Solly Men's Regular Fit 100% Cotton Casual Shirt", "subtitle": "Button-Down Collar Full Sleeve Oxford Shirt (Sky Blue)", "category": "Men's Wear", "condition": "New", "keywords": "shirts men casual formal cotton", "price": 1199, "mrp": 2299, "rating": 4.4, "reviewsCount": "9.2K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 40, "status": "Approved", "images": ["https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=85"], "description": "Button-Down Collar Full Sleeve Oxford Shirt (Sky Blue). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4046, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Veyra Pure Linen Breathable Summer Half-Sleeve Shirt", "subtitle": "Lightweight Cooling Resort Fit Shirt for Hot Weather", "category": "Men's Wear", "condition": "New", "keywords": "shirts summer linen men", "price": 999, "mrp": 2199, "rating": 4.6, "reviewsCount": "5.4K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 41, "status": "Approved", "images": ["https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=85"], "description": "Lightweight Cooling Resort Fit Shirt for Hot Weather. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4047, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Levi's Men's 511 Slim Fit Stretch Denim Jeans (Dark Indigo)", "subtitle": "Mid-Rise Classic 5-Pocket Stretchable Jeans", "category": "Men's Wear", "condition": "New", "keywords": "jeans denim pants men", "price": 2199, "mrp": 3999, "rating": 4.5, "reviewsCount": "14.8K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 42, "status": "Approved", "images": ["https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=85"], "description": "Mid-Rise Classic 5-Pocket Stretchable Jeans. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4048, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Pepe Jeans Men's Tapered Fit Light Blue Washed Jeans", "subtitle": "Soft Cotton Lycra Blend Everyday Comfort Denim", "category": "Men's Wear", "condition": "New", "keywords": "jeans men casual trousers", "price": 1599, "mrp": 2999, "rating": 4.3, "reviewsCount": "8.6K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 43, "status": "Approved", "images": ["https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=85"], "description": "Soft Cotton Lycra Blend Everyday Comfort Denim. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4049, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Wildcraft Men's Quilted Windproof Winter Puffer Jacket", "subtitle": "Thermal Hollow-Fibre Insulation with Detachable Hood", "category": "Men's Wear", "condition": "New", "keywords": "jackets winter puffer men", "price": 2299, "mrp": 4499, "rating": 4.5, "reviewsCount": "7.8K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 44, "status": "Approved", "images": ["https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=85"], "description": "Thermal Hollow-Fibre Insulation with Detachable Hood. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4050, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Veyra Heavyweight 380 GSM Fleece Oversized Winter Hoodie", "subtitle": "Ultra-Warm Brushed Cotton Interior, Kangaroo Pocket", "category": "Men's Wear", "condition": "New", "keywords": "jackets hoodies winter sweater", "price": 999, "mrp": 2499, "rating": 4.7, "reviewsCount": "10.2K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 45, "status": "Approved", "images": ["https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=85"], "description": "Ultra-Warm Brushed Cotton Interior, Kangaroo Pocket. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4051, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Raymond Men's 2-Piece Slim Fit Formal Business & Wedding Suit", "subtitle": "Single-Breasted Notch Lapel Blazer + Matching Tailored Trousers", "category": "Men's Wear", "condition": "New", "keywords": "suits blazer formal wedding men", "price": 5499, "mrp": 9999, "rating": 4.5, "reviewsCount": "4.1K", "boughtText": "800+ bought in past month", "colorsText": "+3 other options/variants", "stock": 46, "status": "Approved", "images": ["https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=85"], "description": "Single-Breasted Notch Lapel Blazer + Matching Tailored Trousers. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4052, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Van Heusen Men's 3-Piece Tuxedo Suit Set (Charcoal Black)", "subtitle": "Blazer, Waistcoat & Trouser Complete Party & Reception Suit", "category": "Men's Wear", "condition": "New", "keywords": "suits 3 piece blazer men", "price": 6999, "mrp": 12999, "rating": 4.6, "reviewsCount": "3.3K", "boughtText": "600+ bought in past month", "colorsText": "+3 other options/variants", "stock": 47, "status": "Approved", "images": ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=85"], "description": "Blazer, Waistcoat & Trouser Complete Party & Reception Suit. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4053, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Biba Women's Printed Pure Cotton Anarkali Kurta Palazzo Suit Set", "subtitle": "3-Piece Festive & Daily Wear Ethnic Suit with Dupatta", "category": "Women's Wear", "condition": "New", "keywords": "women cloth suits kurti ethnic", "price": 1799, "mrp": 3999, "rating": 4.4, "reviewsCount": "8.9K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 48, "status": "Approved", "images": ["https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=85"], "description": "3-Piece Festive & Daily Wear Ethnic Suit with Dupatta. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4054, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Aurelia Women's Mulmul Cotton Floral Summer Straight Kurti", "subtitle": "Breathable Lightweight Office & College Daily Wear Kurti", "category": "Women's Wear", "condition": "New", "keywords": "women cloth kurti summer cotton", "price": 649, "mrp": 1499, "rating": 4.4, "reviewsCount": "12.3K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 49, "status": "Approved", "images": ["https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=85"], "description": "Breathable Lightweight Office & College Daily Wear Kurti. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4055, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "W for Woman Solid Georgette Pleated A-Line Midi Dress", "subtitle": "Western Party & Casual Wear Dress with Waist Belt", "category": "Women's Wear", "condition": "New", "keywords": "women cloth dress western", "price": 1399, "mrp": 2999, "rating": 4.3, "reviewsCount": "6.7K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 50, "status": "Approved", "images": ["https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=85"], "description": "Western Party & Casual Wear Dress with Waist Belt. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4056, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Women's High-Waist Stretchable Wide-Leg Denim Jeans", "subtitle": "Comfortable Relaxed Fit Ankle-Length Women's Jeans", "category": "Women's Wear", "condition": "New", "keywords": "women cloth jeans pants", "price": 1199, "mrp": 2499, "rating": 4.4, "reviewsCount": "9.5K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 51, "status": "Approved", "images": ["https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=85"], "description": "Comfortable Relaxed Fit Ankle-Length Women's Jeans. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4057, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Women's Longline Sherpa Fleece Lined Winter Overcoat Jacket", "subtitle": "Warm Belted Trench Coat for Winter", "category": "Women's Wear", "condition": "New", "keywords": "women cloth winter jacket coat", "price": 2399, "mrp": 4999, "rating": 4.6, "reviewsCount": "4.1K", "boughtText": "1K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 52, "status": "Approved", "images": ["https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=85"], "description": "Warm Belted Trench Coat for Winter. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4058, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "FirstCry Babyhug 100% Organic Cotton Romper Bodysuits (Pack of 3)", "subtitle": "Ultra-Soft Breathable Newborn & Infant Summer Onesies (0-24 Months)", "category": "Baby Wear", "condition": "New", "keywords": "babies cloth newborn romper cotton", "price": 549, "mrp": 999, "rating": 4.7, "reviewsCount": "16.2K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 53, "status": "Approved", "images": ["https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=85"], "description": "Ultra-Soft Breathable Newborn & Infant Summer Onesies (0-24 Months). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4059, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Hopscotch Baby Boys & Girls Quilted Winter Fleece Tracksuit Set", "subtitle": "Warm Hooded Sweatshirt & Jogger Set for Babies (6M - 4Y)", "category": "Baby Wear", "condition": "New", "keywords": "babies cloth winter kids wear", "price": 699, "mrp": 1499, "rating": 4.5, "reviewsCount": "9.8K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 54, "status": "Approved", "images": ["https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=85"], "description": "Warm Hooded Sweatshirt & Jogger Set for Babies (6M - 4Y). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4060, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Cute Cotton Dungaree & T-Shirt Party Outfit Set for Toddlers", "subtitle": "Skin-Friendly Soft Cotton Baby Clothes with Snap Buttons", "category": "Baby Wear", "condition": "New", "keywords": "babies cloth toddler dress", "price": 599, "mrp": 1299, "rating": 4.6, "reviewsCount": "7.4K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 20, "status": "Approved", "images": ["https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=85"], "description": "Skin-Friendly Soft Cotton Baby Clothes with Snap Buttons. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4061, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Vincent Chase Polarized UV400 Retro Wayfarer Sunglasses", "subtitle": "100% UV Protection Lightweight TR90 Frame for Men & Women", "category": "Accessories", "condition": "New", "keywords": "sunglasses goggles uv400", "price": 799, "mrp": 1999, "rating": 4.4, "reviewsCount": "19.8K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 21, "status": "Approved", "images": ["https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=85"], "description": "100% UV Protection Lightweight TR90 Frame for Men & Women. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4062, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Ray-Ban Aviator Classic Gold Green Polarized Sunglasses", "subtitle": "Iconic Metal Frame with Crystal Polarized Lenses", "category": "Accessories", "condition": "New", "keywords": "sunglasses aviator rayban", "price": 6490, "mrp": 8990, "rating": 4.7, "reviewsCount": "14.2K", "boughtText": "800+ bought in past month", "colorsText": "+3 other options/variants", "stock": 22, "status": "Approved", "images": ["https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=85"], "description": "Iconic Metal Frame with Crystal Polarized Lenses. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4063, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Woodland Men's Genuine Full-Grain Leather Reversible Belt", "subtitle": "2-in-1 Black & Tan Formal/Casual Belt with Rotating Metal Buckle", "category": "Accessories", "condition": "New", "keywords": "belts leather men formal", "price": 799, "mrp": 1595, "rating": 4.5, "reviewsCount": "15.6K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 23, "status": "Approved", "images": ["https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=85"], "description": "2-in-1 Black & Tan Formal/Casual Belt with Rotating Metal Buckle. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4064, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Puma Unisex Essential Cotton Adjustable Baseball Cap", "subtitle": "Curved Brim UV Sun Protection Sports & Casual Cap (Black)", "category": "Accessories", "condition": "New", "keywords": "caps hat baseball sports", "price": 499, "mrp": 999, "rating": 4.4, "reviewsCount": "13.1K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 24, "status": "Approved", "images": ["https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=85"], "description": "Curved Brim UV Sun Protection Sports & Casual Cap (Black). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4065, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Boldfit Fleece-Lined Knit Winter Beanie Cap & Neck Muffler Set", "subtitle": "Warm Stretchable Winter Woolen Cap for Men & Women", "category": "Accessories", "condition": "New", "keywords": "caps winter beanie muffler", "price": 349, "mrp": 999, "rating": 4.4, "reviewsCount": "11.9K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 25, "status": "Approved", "images": ["https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=85"], "description": "Warm Stretchable Winter Woolen Cap for Men & Women. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4066, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Dove Cream Beauty Bathing Soap Bar (125g x Pack of 4)", "subtitle": "1/4 Moisturising Cream, pH Neutral Gentle Body & Face Soap", "category": "Beauty & Soap", "condition": "New", "keywords": "soap bathing bar dove beauty", "price": 265, "mrp": 310, "rating": 4.6, "reviewsCount": "34.2K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 26, "status": "Approved", "images": ["https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=85"], "description": "1/4 Moisturising Cream, pH Neutral Gentle Body & Face Soap. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4067, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Khadi Natural Handmade Sandalwood & Honey Herbal Soap (Pack of 4)", "subtitle": "Paraben-Free Ayurvedic Bathing Soap for Glowing Skin", "category": "Beauty & Soap", "condition": "New", "keywords": "soap herbal handmade khadi beauty", "price": 249, "mrp": 360, "rating": 4.5, "reviewsCount": "18.7K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 27, "status": "Approved", "images": ["https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=85"], "description": "Paraben-Free Ayurvedic Bathing Soap for Glowing Skin. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4068, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "L'Oreal Paris Hyaluron Moisture 72H Hydrating Shampoo (650ml)", "subtitle": "Hyaluronic Acid Shampoo for Dry, Frizzy & Dull Hair", "category": "Beauty & Soap", "condition": "New", "keywords": "shampoo hair care loreal beauty", "price": 499, "mrp": 799, "rating": 4.4, "reviewsCount": "26.4K", "boughtText": "9K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 28, "status": "Approved", "images": ["https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=85"], "description": "Hyaluronic Acid Shampoo for Dry, Frizzy & Dull Hair. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4069, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Mamaearth Onion Anti-Hair Fall Shampoo with Plant Keratin (400ml)", "subtitle": "Reduces Hair Fall & Strengthens Roots, Sulfate-Free", "category": "Beauty & Soap", "condition": "New", "keywords": "shampoo onion hair beauty", "price": 349, "mrp": 499, "rating": 4.3, "reviewsCount": "29.8K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 29, "status": "Approved", "images": ["https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=85"], "description": "Reduces Hair Fall & Strengthens Roots, Sulfate-Free. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4070, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Minimalist 10% Niacinamide Face Serum with Zinc (30ml)", "subtitle": "Controls Oil, Minimizes Pores & Clears Blemishes", "category": "Beauty & Soap", "condition": "New", "keywords": "beauty serum skincare face", "price": 569, "mrp": 599, "rating": 4.5, "reviewsCount": "28.4K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 30, "status": "Approved", "images": ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=85"], "description": "Controls Oil, Minimizes Pores & Clears Blemishes. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4071, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++", "subtitle": "Zero White Cast Non-Greasy Daily Sun Protection (50g)", "category": "Beauty & Soap", "condition": "New", "keywords": "beauty sunscreen skincare", "price": 449, "mrp": 499, "rating": 4.5, "reviewsCount": "31.2K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 31, "status": "Approved", "images": ["https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=85"], "description": "Zero White Cast Non-Greasy Daily Sun Protection (50g). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4072, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "MuscleBlaze Biozyme Performance 100% Whey Protein Powder (1kg)", "subtitle": "25g Protein per Scoop, Enhanced Absorption Formula (Rich Chocolate)", "category": "Medicines & Whey", "condition": "New", "keywords": "body building powder whey protein gym supplement", "price": 2399, "mrp": 3199, "rating": 4.5, "reviewsCount": "24.6K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 32, "status": "Approved", "images": ["https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=600&q=85"], "description": "25g Protein per Scoop, Enhanced Absorption Formula (Rich Chocolate). Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4073, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Optimum Nutrition (ON) Gold Standard 100% Whey Protein Powder (907g)", "subtitle": "24g Blended Whey Isolate & Concentrate + 5.5g BCAAs", "category": "Medicines & Whey", "condition": "New", "keywords": "body building powder whey protein on", "price": 3199, "mrp": 3899, "rating": 4.6, "reviewsCount": "48.2K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 33, "status": "Approved", "images": ["https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=85"], "description": "24g Blended Whey Isolate & Concentrate + 5.5g BCAAs. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4074, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Wellcore Pure Micronised Creatine Monohydrate Powder (250g)", "subtitle": "Unflavoured Lab-Tested Strength, Muscle & Power Supplement", "category": "Medicines & Whey", "condition": "New", "keywords": "body building powder creatine gym", "price": 699, "mrp": 1199, "rating": 4.5, "reviewsCount": "19.1K", "boughtText": "7K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 34, "status": "Approved", "images": ["https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=85"], "description": "Unflavoured Lab-Tested Strength, Muscle & Power Supplement. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4075, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Apollo Pharmacy Complete Home First-Aid & Emergency Medicine Box", "subtitle": "Antiseptic Liquid, Bandages, Pain Relief Spray, ORS & Thermometer", "category": "Medicines & Whey", "condition": "New", "keywords": "medicines first aid health kit", "price": 599, "mrp": 999, "rating": 4.6, "reviewsCount": "12.4K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 35, "status": "Approved", "images": ["https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=85"], "description": "Antiseptic Liquid, Bandages, Pain Relief Spray, ORS & Thermometer. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4076, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Volini Pain Relief Gel & Fast-Action Spray Combo (75g + 60g)", "subtitle": "Instant Relief from Backache, Joint Pain, Sprain & Muscle Stiffness", "category": "Medicines & Whey", "condition": "New", "keywords": "medicines pain relief spray gel", "price": 349, "mrp": 430, "rating": 4.5, "reviewsCount": "21.3K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 36, "status": "Approved", "images": ["https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=85"], "description": "Instant Relief from Backache, Joint Pain, Sprain & Muscle Stiffness. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4077, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Limcee Vitamin C 500mg Chewable Tablets & Zincovit Multivitamin Pack", "subtitle": "Daily Immunity & Energy Support Healthcare Pack", "category": "Medicines & Whey", "condition": "New", "keywords": "medicines vitamin tablets immunity", "price": 249, "mrp": 320, "rating": 4.6, "reviewsCount": "17.8K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 37, "status": "Approved", "images": ["https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=85"], "description": "Daily Immunity & Energy Support Healthcare Pack. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4078, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Happilo 100% Natural Premium Californian Almonds (Badam, 500g)", "subtitle": "Crunchy Whole Almonds Rich in Protein, Fiber & Vitamin E", "category": "Food & Groceries", "condition": "New", "keywords": "dry fruits almonds badam food", "price": 449, "mrp": 695, "rating": 4.5, "reviewsCount": "41.2K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 38, "status": "Approved", "images": ["https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=85"], "description": "Crunchy Whole Almonds Rich in Protein, Fiber & Vitamin E. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4079, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Farmley Select Whole W240 Cashew Nuts (Kaju, 500g Pouch)", "subtitle": "King-Size Crunchy White Cashews for Snacking & Sweets", "category": "Food & Groceries", "condition": "New", "keywords": "dry fruits cashew kaju food", "price": 499, "mrp": 749, "rating": 4.5, "reviewsCount": "26.8K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 39, "status": "Approved", "images": ["https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=85"], "description": "King-Size Crunchy White Cashews for Snacking & Sweets. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4080, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Nutraj Roasted & Salted California Pistachios (Pista, 500g)", "subtitle": "Naturally Opened Crunchy Pista Nuts Rich in Antioxidants", "category": "Food & Groceries", "condition": "New", "keywords": "dry fruits pista pistachios food", "price": 579, "mrp": 850, "rating": 4.5, "reviewsCount": "19.4K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 40, "status": "Approved", "images": ["https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=85"], "description": "Naturally Opened Crunchy Pista Nuts Rich in Antioxidants. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4081, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Cadbury Celebrations Rich Dry Fruit & Silk Chocolate Gift Box", "subtitle": "Assorted Dairy Milk Silk, Fruit & Nut and Hazelnut Chocolates", "category": "Food & Groceries", "condition": "New", "keywords": "chocolates gift box cadbury food", "price": 399, "mrp": 499, "rating": 4.6, "reviewsCount": "33.1K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 41, "status": "Approved", "images": ["https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=600&q=85"], "description": "Assorted Dairy Milk Silk, Fruit & Nut and Hazelnut Chocolates. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4082, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Lindt Excellence 70% Cocoa Intense Dark Chocolate Bar (100g)", "subtitle": "Master Swiss Dark Chocolate Bar", "category": "Food & Groceries", "condition": "New", "keywords": "chocolates dark lindt food", "price": 425, "mrp": 495, "rating": 4.7, "reviewsCount": "14.9K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 42, "status": "Approved", "images": ["https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=85"], "description": "Master Swiss Dark Chocolate Bar. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4083, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "India Gate Classic Basmati Rice (5kg Bag) — Aged Long Grain", "subtitle": "Aromatic Extra-Long Fluffy Grains for Biryani & Daily Pulao", "category": "Food & Groceries", "condition": "New", "keywords": "groceries items basmati rice food", "price": 699, "mrp": 945, "rating": 4.5, "reviewsCount": "38.7K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 43, "status": "Approved", "images": ["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=85"], "description": "Aromatic Extra-Long Fluffy Grains for Biryani & Daily Pulao. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4084, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Aashirvaad Shudh Chakki Whole Wheat Atta (10kg Family Pack)", "subtitle": "100% MP Sharbati Wheat Flour for Soft Rotis", "category": "Food & Groceries", "condition": "New", "keywords": "groceries items atta wheat flour food", "price": 469, "mrp": 540, "rating": 4.5, "reviewsCount": "44.5K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 44, "status": "Approved", "images": ["https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=85"], "description": "100% MP Sharbati Wheat Flour for Soft Rotis. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4085, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Saffola Active Pro Weight Watchers Cooking Oil (5 Litre Jar)", "subtitle": "Blended Rice Bran & Soybean Heart-Healthy Edible Oil", "category": "Food & Groceries", "condition": "New", "keywords": "groceries items cooking oil food", "price": 749, "mrp": 960, "rating": 4.4, "reviewsCount": "29.2K", "boughtText": "9K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 45, "status": "Approved", "images": ["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=85"], "description": "Blended Rice Bran & Soybean Heart-Healthy Edible Oil. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4086, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Tata Sampann Unpolished Toor Dal / Arhar Dal (2kg Pack)", "subtitle": "High-Protein Farm-Fresh Dal for Daily Indian Meals", "category": "Food & Groceries", "condition": "New", "keywords": "groceries items dal pulses food", "price": 339, "mrp": 410, "rating": 4.5, "reviewsCount": "21.6K", "boughtText": "7K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 46, "status": "Approved", "images": ["https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=85"], "description": "High-Protein Farm-Fresh Dal for Daily Indian Meals. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4087, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Vinod Heavy-Gauge Stainless Steel Dinner Set (24 Pieces)", "subtitle": "Mirror-Finish Plates, Katoris, Glasses & Spoons for 4 Members", "category": "Utensils & Appliances", "condition": "New", "keywords": "utensils dinner set steel plates kitchen", "price": 1499, "mrp": 2699, "rating": 4.5, "reviewsCount": "14.8K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 47, "status": "Approved", "images": ["https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=85"], "description": "Mirror-Finish Plates, Katoris, Glasses & Spoons for 4 Members. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4088, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Prestige Svachh 3-Litre Hard Anodised Pressure Cooker", "subtitle": "Deep Lid Spillage Control, Induction & Gas Compatible", "category": "Utensils & Appliances", "condition": "New", "keywords": "utensils pressure cooker kitchen prestige", "price": 1699, "mrp": 2495, "rating": 4.4, "reviewsCount": "32.1K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 48, "status": "Approved", "images": ["https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=85"], "description": "Deep Lid Spillage Control, Induction & Gas Compatible. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4089, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Wonderchef Granite Non-Stick Kadhai with Glass Lid & Dosa Tawa", "subtitle": "PFOA-Free 5-Layer Marble Coating Cookware Combo", "category": "Utensils & Appliances", "condition": "New", "keywords": "utensils kadhai tawa cookware non stick", "price": 1399, "mrp": 2999, "rating": 4.4, "reviewsCount": "19.5K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 49, "status": "Approved", "images": ["https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=85"], "description": "PFOA-Free 5-Layer Marble Coating Cookware Combo. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4090, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Milton Thermosteel 1000ml Vacuum Insulated Hot & Cold Bottle", "subtitle": "24-Hour Temperature Retention Stainless Steel Water Flask", "category": "Utensils & Appliances", "condition": "New", "keywords": "utensils bottle flask steel", "price": 849, "mrp": 1199, "rating": 4.5, "reviewsCount": "48.9K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 50, "status": "Approved", "images": ["https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=85"], "description": "24-Hour Temperature Retention Stainless Steel Water Flask. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4091, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Philips Digital Air Fryer HD9252/90 (4.1L, 1400W)", "subtitle": "Rapid Air Technology with 7 Cooking Presets", "category": "Utensils & Appliances", "condition": "New", "keywords": "home appliances air fryer philips", "price": 6999, "mrp": 11995, "rating": 4.6, "reviewsCount": "19.4K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 51, "status": "Approved", "images": ["https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=85"], "description": "Rapid Air Technology with 7 Cooking Presets. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4092, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Prestige Iris Plus 750W Mixer Grinder with 4 Jars", "subtitle": "Heavy-Duty Copper Motor with Juicer Jar", "category": "Utensils & Appliances", "condition": "New", "keywords": "home appliances mixer grinder", "price": 2899, "mrp": 4695, "rating": 4.3, "reviewsCount": "34.7K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 52, "status": "Approved", "images": ["https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=85"], "description": "Heavy-Duty Copper Motor with Juicer Jar. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4093, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Green Soul Seoul Mid-Back Ergonomic Mesh Office & Study Chair", "subtitle": "Breathable Mesh Back, Lumbar Support, Pneumatic Height Lift", "category": "Furniture", "condition": "New", "keywords": "chairs office study chair ergonomic furniture", "price": 4499, "mrp": 8999, "rating": 4.4, "reviewsCount": "12.6K", "boughtText": "2K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 53, "status": "Approved", "images": ["https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=85"], "description": "Breathable Mesh Back, Lumbar Support, Pneumatic Height Lift. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4094, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Nilkamal Crystal Heavy-Duty Plastic Arm Chair (Set of 2)", "subtitle": "Weatherproof Matte Finish Dining & Balcony Chairs", "category": "Furniture", "condition": "New", "keywords": "chairs plastic chair furniture", "price": 1799, "mrp": 2500, "rating": 4.4, "reviewsCount": "18.3K", "boughtText": "4K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 54, "status": "Approved", "images": ["https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=85"], "description": "Weatherproof Matte Finish Dining & Balcony Chairs. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4095, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Veyra Minimalist Engineered Wood Study Table & WFH Desk", "subtitle": "120cm x 60cm Matte Walnut Top with Powder-Coated Steel Frame", "category": "Furniture", "condition": "New", "keywords": "study tables desk office table furniture", "price": 3799, "mrp": 7499, "rating": 4.5, "reviewsCount": "5.4K", "boughtText": "1K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 20, "status": "Approved", "images": ["https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=85"], "description": "120cm x 60cm Matte Walnut Top with Powder-Coated Steel Frame. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4096, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Portronics My Buddy Plus Foldable Portable Laptop Study Table", "subtitle": "Adjustable Height & Angle Bed/Floor Desk with Cup Holder", "category": "Furniture", "condition": "New", "keywords": "study tables foldable laptop table furniture", "price": 799, "mrp": 1999, "rating": 4.3, "reviewsCount": "29.4K", "boughtText": "8K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 21, "status": "Approved", "images": ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=85"], "description": "Adjustable Height & Angle Bed/Floor Desk with Cup Holder. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4097, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Classmate Pulse 6-Subject Spiral Ruled Notebooks (300 Pages, Pack of 3)", "subtitle": "Smooth Bright Paper, Soft Cover for School, College & Competitive Notes", "category": "Stationery", "condition": "New", "keywords": "notebooks spiral register copy stationery", "price": 399, "mrp": 540, "rating": 4.6, "reviewsCount": "34.8K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 22, "status": "Approved", "images": ["https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=600&q=85"], "description": "Smooth Bright Paper, Soft Cover for School, College & Competitive Notes. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4098, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Reynolds Trimax & Pilot V7 Liquid Ink Gel Pens Value Combo (Pack of 10)", "subtitle": "Waterproof Smooth-Flow Blue & Black Exam Pens", "category": "Stationery", "condition": "New", "keywords": "pen gel ball pen stationery", "price": 349, "mrp": 480, "rating": 4.6, "reviewsCount": "27.1K", "boughtText": "9K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 23, "status": "Approved", "images": ["https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=85"], "description": "Waterproof Smooth-Flow Blue & Black Exam Pens. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4099, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Apsara Platinum Extra Dark Pencils (Pack of 20) + Non-Dust Erasers & Sharpeners", "subtitle": "Complete School Writing & Drawing Kit with 10 Erasers & 5 Sharpeners", "category": "Stationery", "condition": "New", "keywords": "pencil eraser sharpener stationery", "price": 199, "mrp": 280, "rating": 4.7, "reviewsCount": "41.5K", "boughtText": "10K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 24, "status": "Approved", "images": ["https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=85"], "description": "Complete School Writing & Drawing Kit with 10 Erasers & 5 Sharpeners. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4100, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Scotch Stainless Steel Multi-Purpose Craft & Office Scissor (8-Inch)", "subtitle": "Soft Comfort-Grip Handles, Sharp Rust-Resistant Blades", "category": "Stationery", "condition": "New", "keywords": "scissor craft office stationery", "price": 179, "mrp": 299, "rating": 4.6, "reviewsCount": "19.2K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 25, "status": "Approved", "images": ["https://images.unsplash.com/photo-1503792501406-2c40da09e1e2?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=600&q=85"], "description": "Soft Comfort-Grip Handles, Sharp Rust-Resistant Blades. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4101, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Casio FX-991CW ClassWiz Scientific Calculator (552 Functions)", "subtitle": "Natural Textbook Display for Engineering, BBA & Competitive Exams", "category": "Stationery", "condition": "New", "keywords": "calculator stationery exam", "price": 1345, "mrp": 1595, "rating": 4.7, "reviewsCount": "28.4K", "boughtText": "6K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 26, "status": "Approved", "images": ["https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=85"], "description": "Natural Textbook Display for Engineering, BBA & Competitive Exams. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4102, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "LEGO Classic Medium Creative Brick Box (484 Pieces)", "subtitle": "35 Colors Building Blocks Set for Creative Kids", "category": "Toys & Sports", "condition": "New", "keywords": "toys lego kids", "price": 2499, "mrp": 3299, "rating": 4.8, "reviewsCount": "29.4K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 27, "status": "Approved", "images": ["https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=85"], "description": "35 Colors Building Blocks Set for Creative Kids. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4103, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Wembley High-Speed 4WD Rechargeable Off-Road RC Monster Truck", "subtitle": "2.4GHz Remote Control Rock Crawler Toy Car", "category": "Toys & Sports", "condition": "New", "keywords": "toys rc car remote control", "price": 1299, "mrp": 2499, "rating": 4.4, "reviewsCount": "9.8K", "boughtText": "3K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 28, "status": "Approved", "images": ["https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=85"], "description": "2.4GHz Remote Control Rock Crawler Toy Car. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}, {"id": 4104, "sellerId": "SEL-101", "sellerName": "Veyra Official Store", "name": "Boldfit Anti-Skid 6mm TPE Yoga Mat & 20kg Home Gym Dumbbell Set", "subtitle": "Complete Home Fitness Workout Combo", "category": "Toys & Sports", "condition": "New", "keywords": "sports gym yoga mat dumbbells", "price": 1499, "mrp": 3499, "rating": 4.5, "reviewsCount": "21.3K", "boughtText": "5K+ bought in past month", "colorsText": "+3 other options/variants", "stock": 29, "status": "Approved", "images": ["https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=85", "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=85"], "description": "Complete Home Fitness Workout Combo. Quality-verified listing on VEYRA.in with fast delivery and easy return support."}];
+
+    const INITIAL_ORDERS = [
+      {
+        id: "VYR-2026-1001",
+        customerId: "CUST-101",
+        customerName: "Aarav Sharma",
+        customerPhone: "9876500001",
+        address: "42 Gomti Nagar, Lucknow - 226001",
+        items: [
+          { productId: 4005, sellerId: "SEL-101", sellerName: "Veyra Official Store", name: "Class 10 NCERT Complete Board Exam Set", price: 790, qty: 1, commissionAmt: 79, sellerNetAmt: 711 }
+        ],
+        subtotal: 790,
+        discount: 0,
+        gst: 142,
+        delivery: 0,
+        total: 932,
+        adminCommissionTotal: 79,
+        paymentMethod: "Razorpay (UPI)",
+        paymentStatus: "Paid",
+        orderStatus: "Shipped",
+        returnReason: "",
+        createdAt: "2026-12-14 15:10"
+      }
+    ];
+
+    function loadStore(k, def) {
+      try {
+        const raw = safeGet(k);
+        if (!raw) return JSON.parse(JSON.stringify(def));
+        const p = JSON.parse(raw);
+        if (k === "vy6_cfg" && p) return { ...DEFAULT_CFG, ...p, adminPinHash: p.adminPinHash || DEFAULT_PIN_HASH };
+        return p;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(def));
+      }
+    }
+    function saveStore(k, val) {
+      safeSet(k, JSON.stringify(val));
+      pushToCloud(k, val);
+    }
+
+    let cfg = loadStore("vy6_cfg", DEFAULT_CFG);
+    let sellers = loadStore("vy6_sellers", INITIAL_SELLERS);
+    let customers = loadStore("vy6_customers", INITIAL_CUSTOMERS);
+    let products = loadStore("vy6_products", INITIAL_PRODUCTS);
+    let orders = loadStore("vy6_orders", INITIAL_ORDERS);
+    let cart = loadStore("vy6_cart", []);
+    let wishlist = loadStore("vy6_wish", [4005, 4012]);
+
+    let custSession = safeGet("vy6_cust_id") || "";
+    let sellerSession = safeGet("vy6_sel_id") || "";
+    let admOpen = false;
+    let activeCategory = "All";
+    let activeSort = "featured";
+    let onlyVerified = false;
+    let onlySecondHand = false;
+    let onlyUnder500 = false;
+    let promoCode = "";
+    let payMethod = "Razorpay";
+    let sellerUploadedImgs = [];
+
+    /* Endless Scroll State */
+    let currentPool = [];
+    let renderedCount = 0;
+    let infiniteLoopCycle = 0;
+    const BATCH_SIZE = 16;
+
+    /* =====================================================================
+       3. VOICE ASSISTANT & CAMERA VISUAL SEARCH
+       ===================================================================== */
+    let recognitionInstance = null;
+
+    function speakReply(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = "en-IN";
+        utt.rate = 1.04;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+
+    function openVoiceAssistant() {
+      document.getElementById("voiceModal").classList.add("open");
+      startSpeechRecognition("en-IN");
+    }
+
+    function closeVoiceModal() {
+      document.getElementById("voiceModal").classList.remove("open");
+      document.getElementById("micBtn").classList.remove("listening");
+      if (recognitionInstance) {
+        try { recognitionInstance.stop(); } catch (e) {}
+      }
+    }
+
+    function startSpeechRecognition(langCode = "en-IN") {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const heading = document.getElementById("voiceStatusHeading");
+      const liveText = document.getElementById("voiceLiveTranscript");
+      const micBtn = document.getElementById("micBtn");
+
+      if (!SpeechRec) {
+        heading.textContent = "Tap any voice command below or type in search";
+        liveText.textContent = "Browser mic API unavailable — tap a quick chip below!";
+        return;
+      }
+
+      try {
+        if (recognitionInstance) recognitionInstance.abort();
+        recognitionInstance = new SpeechRec();
+        recognitionInstance.lang = langCode;
+        recognitionInstance.interimResults = true;
+        recognitionInstance.maxAlternatives = 1;
+
+        recognitionInstance.onstart = () => {
+          micBtn.classList.add("listening");
+          heading.textContent = langCode === "hi-IN" ? "सुन रहा हूँ... बोलिए क्या चाहिए?" : "Listening... Speak product name";
+          liveText.textContent = "Speak clearly into your phone mic...";
+        };
+
+        recognitionInstance.onresult = (event) => {
+          let transcript = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          liveText.textContent = `"${transcript}"`;
+          if (event.results[0].isFinal) {
+            runVoiceCommand(transcript.trim());
+          }
+        };
+
+        recognitionInstance.onerror = (err) => {
+          micBtn.classList.remove("listening");
+          heading.textContent = "Mic Permission Needed or Tap a Chip";
+          liveText.textContent = `Note: Allow microphone permission in Chrome site settings (${err.error}).`;
+        };
+
+        recognitionInstance.onend = () => {
+          micBtn.classList.remove("listening");
+        };
+
+        recognitionInstance.start();
+      } catch (e) {
+        heading.textContent = "Tap a quick voice command below";
+      }
+    }
+
+    function runVoiceCommand(spokenQuery) {
+      closeVoiceModal();
+      const q = spokenQuery.trim();
+      if (!q) return;
+
+      activeCategory = "All";
+      onlySecondHand = q.toLowerCase().includes("second hand") || q.toLowerCase().includes("old book");
+      document.querySelectorAll(".f-chip").forEach(c => c.classList.remove("active"));
+      if (onlySecondHand) document.getElementById("chip-SecondHand").classList.add("active");
+      else document.getElementById("chip-All").classList.add("active");
+
+      const cleanSearch = q.replace(/show me|search for|dikhao|chahiye|second hand/gi, "").trim() || q;
+      document.getElementById("searchInput").value = onlySecondHand && cleanSearch.toLowerCase() === "books" ? "" : cleanSearch;
+
+      if (!document.getElementById("view-home").classList.contains("active")) {
+        switchView("home");
+      } else {
+        renderVisualCategories();
+        resetAndRenderFeed();
+      }
+      toast(`🎙️ Voice Search: "${q}"`);
+      speakReply(`Showing results for ${q}`);
+    }
+
+    function openCameraSearchModal() { document.getElementById("cameraModal").classList.add("open"); }
+    function closeCameraModal() { document.getElementById("cameraModal").classList.remove("open"); }
+
+    function processVisualSearchFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        const area = document.getElementById("visualPreviewArea");
+        const img = document.getElementById("visualPreviewImg");
+        const res = document.getElementById("visualMatchResult");
+        const btns = document.getElementById("visualMatchButtons");
+
+        area.style.display = "block";
+        img.src = dataUrl;
+        res.textContent = "🔍 Scanning image with Veyra Visual Lens...";
+        btns.innerHTML = "";
+
+        const probe = new Image();
+        probe.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 40; c.height = 40;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(probe, 0, 0, 40, 40);
+          const pixels = ctx.getImageData(0, 0, 40, 40).data;
+          let rSum = 0, gSum = 0, bSum = 0, count = pixels.length / 4;
+          for (let i = 0; i < pixels.length; i += 4) {
+            rSum += pixels[i]; gSum += pixels[i + 1]; bSum += pixels[i + 2];
+          }
+          const rAvg = rSum / count, gAvg = gSum / count, bAvg = bSum / count;
+          const fname = (file.name || "").toLowerCase();
+
+          let detectedCats = ["Electronics & Audio", "Mobiles & Covers", "Shoes & Slippers"];
+          if (fname.includes("book") || fname.includes("ncert") || (rAvg > 195 && gAvg > 195 && bAvg > 190)) {
+            detectedCats = ["Books & NCERT", "Stationery", "Furniture"];
+          } else if (fname.includes("shoe") || fname.includes("slipper") || rAvg > gAvg + 35) {
+            detectedCats = ["Shoes & Slippers", "Men's Wear", "Toys & Sports"];
+          } else if (fname.includes("shirt") || fname.includes("jean") || fname.includes("cloth") || bAvg > rAvg + 25) {
+            detectedCats = ["Men's Wear", "Women's Wear", "Baby Wear"];
+          } else if (fname.includes("food") || fname.includes("soap") || gAvg > bAvg + 20) {
+            detectedCats = ["Food & Groceries", "Beauty & Soap", "Medicines & Whey"];
+          }
+
+          res.textContent = `✅ Visual Match Found! Best matching departments:`;
+          btns.innerHTML = detectedCats.map(cat => `
+            <button class="btn btn-accent btn-sm" onclick="closeCameraModal();filterByCategory('${cat.replace(/'/g, "\\'")}')">
+              View ${cat} →
+            </button>
+          `).join("");
+        };
+        probe.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =====================================================================
+       4. VISUAL CATEGORY BAR (ALL 16 DEPARTMENTS WITH REAL PHOTOGRAPHS)
+       ===================================================================== */
+    const CATEGORY_TILES = [
+      { name: "All", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" },
+      { name: "Books & NCERT", img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=300&q=80" },
+      { name: "Mobiles & Covers", img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=300&q=80" },
+      { name: "Electronics & Audio", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=300&q=80" },
+      { name: "Lights & Batteries", img: "https://images.unsplash.com/photo-1619641805634-98e5c0e8321c?auto=format&fit=crop&w=300&q=80" },
+      { name: "Shoes & Slippers", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" },
+      { name: "Men's Wear", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=300&q=80" },
+      { name: "Women's Wear", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=300&q=80" },
+      { name: "Baby Wear", img: "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=300&q=80" },
+      { name: "Accessories", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=300&q=80" },
+      { name: "Beauty & Soap", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=300&q=80" },
+      { name: "Medicines & Whey", img: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=300&q=80" },
+      { name: "Food & Groceries", img: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=300&q=80" },
+      { name: "Utensils & Appliances", img: "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=300&q=80" },
+      { name: "Furniture", img: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=300&q=80" },
+      { name: "Stationery", img: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=300&q=80" },
+      { name: "Toys & Sports", img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=300&q=80" }
+    ];
+
+    function renderVisualCategories() {
+      const row = document.getElementById("visualCategoryRow");
+      row.innerHTML = CATEGORY_TILES.map(c => `
+        <div class="v-cat-card ${activeCategory === c.name ? 'active' : ''}" onclick="filterByCategory('${c.name.replace(/'/g, "\\'")}')">
+          <div class="v-cat-thumb">
+            <img src="${c.img}" alt="${c.name}" loading="lazy" onerror="handleImgFallback(this)" />
+          </div>
+          <span>${c.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".bottom-bar button").forEach(b => b.classList.remove("active"));
+      const bBtn = document.getElementById(`bNav-${view}`);
+      if (bBtn) bBtn.classList.add("active");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      refreshUI();
+    }
+
+    function refreshUI() {
+      const qty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartBadge").textContent = qty;
+      document.getElementById("bottomCartCnt").textContent = qty;
+      document.getElementById("wishBadge").textContent = wishlist.length;
+
+      if (document.getElementById("view-home").classList.contains("active")) {
+        renderVisualCategories();
+        resetAndRenderFeed();
+      }
+      if (document.getElementById("view-wishlist").classList.contains("active")) renderWishlist();
+      if (document.getElementById("view-cart").classList.contains("active")) renderCart();
+      if (document.getElementById("view-checkout").classList.contains("active")) renderCheckout();
+      if (document.getElementById("view-customer").classList.contains("active")) renderCustomer();
+      if (document.getElementById("view-seller").classList.contains("active")) renderSeller();
+      if (document.getElementById("view-admin").classList.contains("active")) renderAdmin();
+    }
+
+    /* =====================================================================
+       5. ENDLESS SCROLL FEED & AMAZON-STYLE REAL PHOTO CARDS
+       ===================================================================== */
+    function getLiveProducts() {
+      return products.filter(p => {
+        const s = sellers.find(x => x.id === p.sellerId);
+        return p.status === "Approved" && (!s || s.status === "Approved");
+      });
+    }
+
+    function getProductImg(p, idx = 0) {
+      if (p.images && p.images.length > idx && p.images[idx]) return p.images[idx];
+      if (p.images && p.images[0]) return p.images[0];
+      return CATEGORY_TILES[0].img;
+    }
+
+    function renderStars(r) {
+      const full = Math.round(r || 4.4);
+      return "★".repeat(Math.min(5, full)) + "☆".repeat(Math.max(0, 5 - full));
+    }
+
+    function amazonCardHTML(p, editionTag = "") {
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const liked = wishlist.includes(p.id);
+      const imgUrl = getProductImg(p, 0);
+      const altUrl = getProductImg(p, 1);
+      const titleDisplay = editionTag ? `${p.name} (${editionTag})` : p.name;
+      const isSecondHand = p.condition === "Second Hand";
+
+      return `
+        <article class="amz-card">
+          <div class="amz-img-pane" onclick="openProductDetail(${p.id})">
+            <img src="${imgUrl}" alt="${esc(p.name)}" loading="lazy" onerror="handleImgFallback(this, '${altUrl}')" />
+            ${isSecondHand ? `<span class="cond-badge">♻️ Second Hand</span>` : ""}
+            <span class="amz-zoom-badge">🔍</span>
+            <button class="amz-heart-btn" onclick="event.stopPropagation();toggleWish(${p.id})">
+              ${liked ? "❤️" : "♡"}
+            </button>
+          </div>
+
+          <div class="amz-info-pane">
+            <div>
+              <div class="amz-sponsored">✓ ${esc(p.sellerName || "Verified Seller")} &bull; ${esc(p.category)}</div>
+              <h3 class="amz-title" onclick="openProductDetail(${p.id})">${esc(titleDisplay)}</h3>
+              <div class="amz-sub">${esc(p.subtitle || p.description)}</div>
+
+              <div class="amz-rating-row">
+                <strong>${p.rating || 4.5}</strong>
+                <span class="amz-stars">${renderStars(p.rating)}</span>
+                <span style="color:#565959;">(${esc(p.reviewsCount || "1.2K")})</span>
+              </div>
+              <div class="amz-bought">${esc(p.boughtText || "200+ bought in past month")}</div>
+
+              <div class="amz-price-block">
+                <div class="amz-price-main"><sup>₹</sup>${p.price.toLocaleString("en-IN")}</div>
+                <div class="amz-mrp-line">M.R.P: <s>₹${p.mrp.toLocaleString("en-IN")}</s> (${off}% off)</div>
+              </div>
+
+              <div class="amz-emi">${isSecondHand ? "Quality-Checked Pre-Owned Student Book" : "Save extra with No Cost EMI"}</div>
+              <div class="amz-delivery">FREE delivery <strong>${DELIVERY_STR}</strong></div>
+              <div class="amz-colors">${esc(p.colorsText || "+3 other options/variants")}</div>
+            </div>
+
+            <div class="amz-btn-row">
+              <button class="btn-amz-yellow" onclick="addCart(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>
+                ${p.stock > 0 ? "Add to cart" : "Out of stock"}
+              </button>
+              <button class="btn-amz-orange" onclick="buyNow(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Buy</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function resetAllFilters() {
+      activeCategory = "All";
+      activeSort = "featured";
+      onlyVerified = false;
+      onlySecondHand = false;
+      onlyUnder500 = false;
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".f-chip").forEach(c => c.classList.remove("active"));
+      document.getElementById("chip-All").classList.add("active");
+      switchView("home");
+    }
+
+    function filterByCategory(cat, chipEl) {
+      activeCategory = cat;
+      onlySecondHand = false;
+      document.querySelectorAll(".f-chip").forEach(c => c.classList.remove("active"));
+      if (chipEl) chipEl.classList.add("active");
+      if (!document.getElementById("view-home").classList.contains("active")) {
+        switchView("home");
+      } else {
+        renderVisualCategories();
+        resetAndRenderFeed();
+      }
+    }
+
+    function toggleSecondHandOnly(chipEl) {
+      onlySecondHand = !onlySecondHand;
+      chipEl.classList.toggle("active", onlySecondHand);
+      if (onlySecondHand) activeCategory = "Books & NCERT";
+      renderVisualCategories();
+      resetAndRenderFeed();
+    }
+
+    function toggleVerifiedOnly(chipEl) {
+      onlyVerified = !onlyVerified;
+      chipEl.classList.toggle("active", onlyVerified);
+      resetAndRenderFeed();
+    }
+
+    function toggleUnder500(chipEl) {
+      onlyUnder500 = !onlyUnder500;
+      chipEl.classList.toggle("active", onlyUnder500);
+      resetAndRenderFeed();
+    }
+
+    function sortCatalog(mode, chipEl) {
+      activeSort = mode;
+      document.querySelectorAll(".f-chip").forEach(c => c.classList.remove("active"));
+      if (chipEl) chipEl.classList.add("active");
+      resetAndRenderFeed();
+    }
+
+    function handleSearch() {
+      if (!document.getElementById("view-home").classList.contains("active")) {
+        switchView("home");
+      } else {
+        resetAndRenderFeed();
+      }
+    }
+
+    function resetAndRenderFeed() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      let list = getLiveProducts().filter(p => {
+        const hay = `${p.name} ${p.category} ${p.subtitle || ""} ${p.keywords || ""} ${p.condition || ""}`.toLowerCase();
+        const matchQ = !q || q.split(/\s+/).every(tok => hay.includes(tok));
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchVer = !onlyVerified || p.price >= 399;
+        const matchSec = !onlySecondHand || p.condition === "Second Hand";
+        const matchU500 = !onlyUnder500 || p.price <= 500;
+        return matchQ && matchCat && matchVer && matchSec && matchU500;
+      });
+
+      if (activeSort === "lowHigh") list.sort((a, b) => a.price - b.price);
+      else if (activeSort === "highLow") list.sort((a, b) => b.price - a.price);
+      else if (activeCategory === "All" && !q && !onlySecondHand) {
+        const buckets = {};
+        list.forEach(item => {
+          if (!buckets[item.category]) buckets[item.category] = [];
+          buckets[item.category].push(item);
+        });
+        const keys = Object.keys(buckets);
+        const mixed = [];
+        let added = true;
+        while (added) {
+          added = false;
+          for (const k of keys) {
+            if (buckets[k].length) {
+              mixed.push(buckets[k].shift());
+              added = true;
+            }
+          }
+        }
+        list = mixed;
+      }
+
+      currentPool = list;
+      renderedCount = 0;
+      infiniteLoopCycle = 0;
+      document.getElementById("mainProductFeed").innerHTML = "";
+      document.getElementById("feedHeading").textContent = onlySecondHand
+        ? "♻️ Second-Hand & Pre-Owned Books Store"
+        : (activeCategory === "All" ? "All Departments — Endless Catalog" : `${activeCategory} Store`);
+      document.getElementById("resultCounter").textContent = `${list.length}+ items available`;
+
+      if (!list.length) {
+        document.getElementById("mainProductFeed").innerHTML = `<p style="padding:30px;text-align:center;color:#565959;grid-column:1/-1;">No matching products found. Tap "All Departments" to reset.</p>`;
+        document.getElementById("infiniteSentinel").style.display = "none";
+        return;
+      }
+
+      document.getElementById("infiniteSentinel").style.display = "flex";
+      appendMoreProducts();
+    }
+
+    const EDITION_LABELS = ["", "Combo Pack", "Value Set", "Pro Edition", "Family Pack", "Student Bundle"];
+
+    function appendMoreProducts() {
+      if (!currentPool.length) return;
+      const feed = document.getElementById("mainProductFeed");
+      let htmlChunk = "";
+
+      for (let i = 0; i < BATCH_SIZE; i++) {
+        const idx = renderedCount % currentPool.length;
+        if (renderedCount > 0 && idx === 0) infiniteLoopCycle++;
+        const item = currentPool[idx];
+        const tag = infiniteLoopCycle > 0 ? EDITION_LABELS[infiniteLoopCycle % EDITION_LABELS.length] : "";
+        htmlChunk += amazonCardHTML(item, tag);
+        renderedCount++;
+      }
+
+      feed.insertAdjacentHTML("beforeend", htmlChunk);
+      document.getElementById("scrollStatusText").textContent = `Showing ${renderedCount} items — Keep scrolling for more...`;
+    }
+
+    const sentinel = document.getElementById("infiniteSentinel");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && document.getElementById("view-home").classList.contains("active")) {
+          appendMoreProducts();
+        }
+      }, { rootMargin: "320px" });
+      obs.observe(sentinel);
+    }
+
+    window.addEventListener("scroll", () => {
+      const fab = document.getElementById("topFab");
+      if (window.scrollY > 500) fab.classList.add("show");
+      else fab.classList.remove("show");
+
+      if (document.getElementById("view-home").classList.contains("active")) {
+        if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 450)) {
+          appendMoreProducts();
+        }
+      }
+    }, { passive: true });
+
+    /* =====================================================================
+       6. PRODUCT DETAILS, CART, CHECKOUT, SELLER & ADMIN
+       ===================================================================== */
+    function openProductDetail(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const imgs = (p.images && p.images.length) ? p.images : [getProductImg(p, 0)];
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+
+      document.getElementById("pdContentBox").innerHTML = `
+        <div class="two-col" style="align-items:start;">
+          <div>
+            <div style="height:300px;background:#F7F7F7;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:14px;" id="pdHeroImgBox">
+              <img src="${imgs[0]}" alt="${esc(p.name)}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;" onerror="handleImgFallback(this)" />
+            </div>
+            ${imgs.length > 1 ? `
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                ${imgs.map(src => `
+                  <div style="width:68px;height:68px;background:#F7F7F7;border:1px solid #D5D9D9;border-radius:8px;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;"
+                       onclick="document.getElementById('pdHeroImgBox').innerHTML='<img src=\\'${src}\\' style=\\'max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;\\'/>'">
+                    <img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" />
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div>
+            <div style="font-size:12px;color:#007185;font-weight:600;margin-bottom:4px;">${esc(p.sellerName)} &bull; ${esc(p.category)} ${p.condition === 'Second Hand' ? '(♻️ Second Hand)' : ''}</div>
+            <h1 style="font-size:21px;font-weight:700;color:#0F1111;margin-bottom:6px;">${esc(p.name)}</h1>
+            <div class="amz-rating-row" style="margin-bottom:10px;">
+              <strong>${p.rating || 4.5}</strong> <span class="amz-stars">${renderStars(p.rating)}</span> <span>(${esc(p.reviewsCount || "1.2K")} ratings)</span>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;">
+              <span style="font-size:22px;color:#CC0C39;font-weight:500;">-${off}%</span>
+              <span style="font-size:28px;font-weight:700;color:#0F1111;"><sup>₹</sup>${p.price.toLocaleString("en-IN")}</span>
+            </div>
+            <div style="font-size:12px;color:#565959;margin-bottom:12px;">M.R.P.: <s>₹${p.mrp.toLocaleString("en-IN")}</s> &bull; Inclusive of all taxes</div>
+            <p style="font-size:13.5px;color:#0F1111;margin-bottom:14px;">${esc(p.description)}</p>
+            <div style="font-size:13px;color:var(--success);font-weight:700;margin-bottom:14px;">
+              ${p.stock > 0 ? `In stock (${p.stock} units available)` : "Currently unavailable"} &bull; FREE delivery ${DELIVERY_STR}
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-amz-yellow" style="padding:11px 22px;" onclick="addCart(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Add to cart</button>
+              <button class="btn-amz-orange" style="padding:11px 22px;" onclick="buyNow(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+      switchView("product");
+    }
+
+    function toggleWish(id) {
+      wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
+      saveStore("vy6_wish", wishlist);
+      document.getElementById("wishBadge").textContent = wishlist.length;
+      if (document.getElementById("view-wishlist").classList.contains("active")) renderWishlist();
+      toast("Wishlist updated");
+    }
+
+    function renderWishlist() {
+      const items = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+      document.getElementById("wishlistFeed").innerHTML = items.length
+        ? items.map(p => amazonCardHTML(p)).join("")
+        : `<p style="padding:24px;color:#565959;">No saved items in your wishlist.</p>`;
+    }
+
+    function addCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return toast("Out of stock");
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty = Math.min(p.stock, found.qty + 1);
+      else cart.push({ id, qty: 1 });
+      saveStore("vy6_cart", cart);
+      const qty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartBadge").textContent = qty;
+      document.getElementById("bottomCartCnt").textContent = qty;
+      toast("Added to Cart");
+    }
+
+    function buyNow(id) {
+      addCart(id);
+      switchView("checkout");
+    }
+
+    function getTotals() {
+      let sub = 0;
+      const lines = [];
+      cart.forEach(c => {
+        const p = products.find(x => x.id === c.id);
+        if (p) {
+          sub += p.price * c.qty;
+          lines.push({ ...p, qty: c.qty });
+        }
+      });
+      let disc = 0;
+      if (promoCode === "VEYRA10" && sub >= 299) disc = Math.round(sub * 0.10);
+      if (promoCode === "FLAT200" && sub >= 999) disc = 200;
+      const taxBase = Math.max(0, sub - disc);
+      const gst = Math.round((taxBase * cfg.gstPercent) / 100);
+      const del = (taxBase === 0 || taxBase >= cfg.freeDeliveryAbove) ? 0 : cfg.deliveryCharge;
+      return { lines, sub, disc, gst, del, total: taxBase + gst + del };
+    }
+
+    function applyCoupon() {
+      const c = document.getElementById("couponCodeIn").value.trim().toUpperCase();
+      if (c === "VEYRA10" || c === "FLAT200") {
+        promoCode = c;
+        toast(`Coupon ${c} applied!`);
+        renderCart();
+      } else {
+        toast("Use VEYRA10 or FLAT200");
+      }
+    }
+
+    function renderCart() {
+      const { lines, sub, disc, gst, del, total } = getTotals();
+      document.getElementById("cartItemsBox").innerHTML = lines.length ? lines.map(i => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <img src="${getProductImg(i, 0)}" style="width:52px;height:52px;object-fit:cover;background:#F7F7F7;border-radius:8px;" />
+            <div>
+              <strong style="color:#0F1111;">${esc(i.name)}</strong>
+              <div style="font-size:12px;color:#565959;">₹${i.price.toLocaleString("en-IN")} &times; ${i.qty}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, -1)">-</button>
+            <strong>${i.qty}</strong>
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("") : `<p style="padding:24px 0;color:#565959;">Your cart is empty.</p>`;
+
+      document.getElementById("bSub").textContent = `₹${sub.toLocaleString("en-IN")}`;
+      document.getElementById("bDisc").textContent = `-₹${disc.toLocaleString("en-IN")}`;
+      document.getElementById("bDel").textContent = del === 0 ? "FREE" : `₹${del}`;
+      document.getElementById("bGst").textContent = `₹${gst.toLocaleString("en-IN")}`;
+      document.getElementById("bTot").textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function changeQty(id, d) {
+      const it = cart.find(c => c.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveStore("vy6_cart", cart);
+      refreshUI();
+    }
+
+    function choosePay(m) {
+      payMethod = m;
+      document.querySelectorAll(".pay-box").forEach(b => b.classList.remove("selected"));
+      document.getElementById(`pay-${m}`).classList.add("selected");
+    }
+
+    function renderCheckout() {
+      const { lines, total } = getTotals();
+      if (!lines.length) return switchView("cart");
+      document.getElementById("chkItemsSummary").innerHTML = lines.map(i => `
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span>${esc(i.name)} (x${i.qty})</span><strong>₹${(i.price * i.qty).toLocaleString("en-IN")}</strong>
+        </div>
+      `).join("");
+      document.getElementById("chkGrandTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+      const c = customers.find(x => x.id === custSession);
+      if (c) {
+        if (!document.getElementById("chkName").value) document.getElementById("chkName").value = c.name;
+        if (!document.getElementById("chkPhone").value) document.getElementById("chkPhone").value = c.phone;
+      }
+    }
+
+    function launchUpi() {
+      const { total } = getTotals();
+      window.location.href = `upi://pay?pa=${encodeURIComponent(cfg.upiId)}&pn=VEYRA&am=${total}&cu=INR`;
+    }
+
+    function placeMarketplaceOrder() {
+      const name = document.getElementById("chkName").value.trim();
+      const phone = document.getElementById("chkPhone").value.trim();
+      const city = document.getElementById("chkCity").value.trim();
+      const pin = document.getElementById("chkPin").value.trim();
+      const addr = document.getElementById("chkAddr").value.trim();
+      if (!name || !phone || !city || !pin || !addr) return toast("Please fill complete delivery address");
+
+      const { total } = getTotals();
+      if (payMethod === "Razorpay" && cfg.razorpayKey && window.Razorpay) {
+        const rzp = new Razorpay({
+          key: cfg.razorpayKey,
+          amount: total * 100,
+          currency: "INR",
+          name: "VEYRA.in",
+          description: "Order Payment",
+          prefill: { name, contact: phone },
+          handler: (res) => saveFinalOrder(name, phone, `${addr}, ${city} - ${pin}`, `Razorpay (${res.razorpay_payment_id})`, "Paid")
+        });
+        rzp.open();
+        return;
+      }
+      saveFinalOrder(name, phone, `${addr}, ${city} - ${pin}`, payMethod, payMethod === "COD" ? "Pending (COD)" : "Paid");
+    }
+
+    function saveFinalOrder(name, phone, fullAddr, pLabel, pStatus) {
+      const { lines, sub, disc, gst, del, total } = getTotals();
+      const rate = cfg.commissionPercent / 100;
+      let admComm = 0;
+
+      const items = lines.map(i => {
+        const gross = i.price * i.qty;
+        const cAmt = Math.round(gross * rate);
+        admComm += cAmt;
+        const pRef = products.find(p => p.id === i.id);
+        if (pRef) pRef.stock = Math.max(0, pRef.stock - i.qty);
+        return { productId: i.id, sellerId: i.sellerId, sellerName: i.sellerName, name: i.name, price: i.price, qty: i.qty, commissionAmt: cAmt, sellerNetAmt: gross - cAmt };
+      });
+
+      const oid = "VYR-2026-" + Math.floor(1000 + Math.random() * 9000);
+      orders.unshift({
+        id: oid, customerId: custSession || "GUEST", customerName: name, customerPhone: phone, address: fullAddr,
+        items, subtotal: sub, discount: disc, gst, delivery: del, total, adminCommissionTotal: admComm,
+        paymentMethod: pLabel, paymentStatus: pStatus, orderStatus: "Order Placed", returnReason: "",
+        createdAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+      });
+
+      saveStore("vy6_products", products);
+      saveStore("vy6_orders", orders);
+      cart = [];
+      promoCode = "";
+      saveStore("vy6_cart", cart);
+      toast(`Order ${oid} Confirmed!`);
+      document.getElementById("trackInputBox").value = oid;
+      switchView("track");
+    }
+
+    /* Customer Account & Tracking */
+    function switchCustAuth(m) {
+      document.getElementById("tCustIn").classList.toggle("active", m === "in");
+      document.getElementById("tCustUp").classList.toggle("active", m === "up");
+      document.getElementById("paneCustIn").style.display = m === "in" ? "block" : "none";
+      document.getElementById("paneCustUp").style.display = m === "up" ? "block" : "none";
+    }
+    function doCustLogin() {
+      const em = document.getElementById("inCEmail").value.trim().toLowerCase();
+      const ph = sha256Pure(document.getElementById("inCPass").value);
+      const u = customers.find(c => c.email.toLowerCase() === em && c.passwordHash === ph);
+      if (!u) return toast("Invalid email or password");
+      custSession = u.id;
+      safeSet("vy6_cust_id", custSession);
+      renderCustomer();
+    }
+    function doCustSignup() {
+      const name = document.getElementById("upCName").value.trim();
+      const email = document.getElementById("upCEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("upCPhone").value.trim();
+      const pass = document.getElementById("upCPass").value;
+      if (!name || !email || !phone || pass.length < 4) return toast("Fill all fields");
+      const nu = { id: "CUST-" + Date.now(), name, email, phone, passwordHash: sha256Pure(pass) };
+      customers.push(nu);
+      saveStore("vy6_customers", customers);
+      custSession = nu.id;
+      safeSet("vy6_cust_id", custSession);
+      renderCustomer();
+    }
+    function doCustLogout() { custSession = ""; safeDel("vy6_cust_id"); renderCustomer(); }
+
+    function renderCustomer() {
+      const u = customers.find(c => c.id === custSession);
+      document.getElementById("custLoginBox").style.display = u ? "none" : "block";
+      document.getElementById("custAccountBox").style.display = u ? "block" : "none";
+      if (!u) return;
+      document.getElementById("custNameHeading").textContent = `Hello, ${u.name}`;
+      const list = orders.filter(o => o.customerId === u.id || o.customerPhone === u.phone);
+      document.getElementById("custOrdersContainer").innerHTML = list.length ? list.map(o => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <strong>${o.id}</strong><span class="status-pill st-approved">${o.orderStatus}</span>
+          </div>
+          <p style="font-size:13px;margin-bottom:8px;">${o.items.map(i => `${esc(i.name)} x${i.qty}`).join(", ")} &bull; <strong>₹${o.total}</strong></p>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('trackInputBox').value='${o.id}';switchView('track');">Track Package</button>
+          <button class="btn btn-outline btn-sm" onclick="reqReturn('${o.id}')">Return / Refund</button>
+        </div>
+      `).join("") : `<p style="color:#565959;">No orders yet.</p>`;
+    }
+    function reqReturn(oid) {
+      const o = orders.find(x => x.id === oid);
+      const r = prompt("Reason for return/refund:");
+      if (o && r) { o.orderStatus = "Return Requested"; o.returnReason = r; saveStore("vy6_orders", orders); toast("Return requested"); renderCustomer(); }
+    }
+    function renderOrderTrack() {
+      const id = document.getElementById("trackInputBox").value.trim().toUpperCase() || (orders[0] ? orders[0].id : "");
+      if (!document.getElementById("trackInputBox").value && id) document.getElementById("trackInputBox").value = id;
+      const o = orders.find(x => x.id.toUpperCase() === id);
+      document.getElementById("trackOutputBox").innerHTML = o
+        ? `<div style="border:1px solid var(--border);border-radius:10px;padding:14px;"><strong>${o.id}</strong> — <span class="status-pill st-approved">${o.orderStatus}</span><p style="margin-top:6px;font-size:13px;">Delivering to ${esc(o.customerName)} (${esc(o.address)}) &bull; ₹${o.total} (${o.paymentStatus})</p></div>`
+        : `<p style="color:var(--danger);">Order ID not found.</p>`;
+    }
+
+    /* Seller Portal */
+    function switchSelAuth(m) {
+      document.getElementById("tSelIn").classList.toggle("active", m === "in");
+      document.getElementById("tSelUp").classList.toggle("active", m === "up");
+      document.getElementById("paneSelIn").style.display = m === "in" ? "block" : "none";
+      document.getElementById("paneSelUp").style.display = m === "up" ? "block" : "none";
+    }
+    function doSellerLogin() {
+      const em = document.getElementById("inSEmail").value.trim().toLowerCase();
+      const ph = sha256Pure(document.getElementById("inSPass").value);
+      const s = sellers.find(x => x.email.toLowerCase() === em && x.passwordHash === ph);
+      if (!s) return toast("Invalid seller credentials");
+      sellerSession = s.id;
+      safeSet("vy6_sel_id", sellerSession);
+      renderSeller();
+    }
+    function doSellerSignup() {
+      const storeName = document.getElementById("upSStore").value.trim();
+      const ownerName = document.getElementById("upSOwner").value.trim();
+      const email = document.getElementById("upSEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("upSPhone").value.trim();
+      const upi = document.getElementById("upSUpi").value.trim();
+      const pass = document.getElementById("upSPass").value;
+      if (!storeName || !ownerName || !email || !phone || !upi || pass.length < 4) return toast("Fill all required fields");
+      const ns = { id: "SEL-" + Date.now(), storeName, ownerName, email, phone, upi, passwordHash: sha256Pure(pass), status: "Pending", joinedAt: new Date().toISOString().slice(0, 10) };
+      sellers.push(ns);
+      saveStore("vy6_sellers", sellers);
+      sellerSession = ns.id;
+      safeSet("vy6_sel_id", sellerSession);
+      toast("Seller application submitted!");
+      renderSeller();
+    }
+    function doSellerLogout() { sellerSession = ""; safeDel("vy6_sel_id"); renderSeller(); }
+
+    function switchSelTab(t, btn) {
+      document.querySelectorAll("#sellerWorkPanel .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["add", "list", "orders", "earnings"].forEach(x => document.getElementById(`selTab-${x}`).style.display = x === t ? "block" : "none");
+    }
+
+    function renderSeller() {
+      const s = sellers.find(x => x.id === sellerSession);
+      document.getElementById("sellerAuthPanel").style.display = s ? "none" : "block";
+      document.getElementById("sellerWorkPanel").style.display = s ? "block" : "none";
+      if (!s) return;
+
+      document.getElementById("selStoreTitle").textContent = `${s.storeName} — Seller Central`;
+      document.getElementById("selStatusLine").innerHTML = `Status: <span class="status-pill ${s.status === 'Approved' ? 'st-approved' : 'st-pending'}">${s.status}</span>`;
+
+      const myProds = products.filter(p => p.sellerId === s.id);
+      const mySales = [];
+      orders.forEach(o => o.items.forEach(i => { if (i.sellerId === s.id) mySales.push({ oid: o.id, date: o.createdAt, cust: o.customerName, st: o.orderStatus, ...i }); }));
+      const net = mySales.reduce((a, b) => a + (b.sellerNetAmt || b.price * b.qty), 0);
+
+      document.getElementById("selKpiGrid").innerHTML = `
+        <div class="kpi-card"><span>Net Seller Earnings</span><h3 style="color:var(--success);">₹${net.toLocaleString("en-IN")}</h3></div>
+        <div class="kpi-card"><span>Total Orders</span><h3>${mySales.length}</h3></div>
+        <div class="kpi-card"><span>Listed Products</span><h3>${myProds.length}</h3></div>
+      `;
+
+      document.getElementById("selTab-add").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:10px;">Add New Product with Real Photo</h3>
+          <div class="form-grid">
+            <div class="field"><label>Product Title *</label><input type="text" id="newPName" placeholder="e.g. Class 12 NCERT Biology Book" /></div>
+            <div class="field"><label>Department</label>
+              <select id="newPCat">
+                ${CATEGORY_TILES.filter(c => c.name !== "All").map(c => `<option>${c.name}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field"><label>Condition</label>
+              <select id="newPCond"><option value="New">New</option><option value="Second Hand">Second Hand / Pre-Owned</option></select>
+            </div>
+            <div class="field"><label>Selling Price (₹) *</label><input type="number" id="newPPrice" placeholder="499" /></div>
+            <div class="field"><label>MRP (₹) *</label><input type="number" id="newPMrp" placeholder="999" /></div>
+            <div class="field"><label>Stock Quantity *</label><input type="number" id="newPStock" value="20" /></div>
+          </div>
+          <div class="field">
+            <label>Upload Real Product Photos (Gallery / Camera)</label>
+            <div class="upload-dropzone" onclick="document.getElementById('selImgPicker').click()">
+              <strong>📸 Tap to Upload Product Photos</strong>
+              <input type="file" id="selImgPicker" accept="image/*" multiple style="display:none;" onchange="handleSellerPhotoUpload(event)" />
+            </div>
+            <div id="selPhotoPreview" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"></div>
+          </div>
+          <div class="field"><label>Or Paste Direct Image URL</label><input type="text" id="newPUrl" placeholder="https://..." /></div>
+          <div class="field"><label>Description &amp; Keywords</label><textarea id="newPDesc" rows="2"></textarea></div>
+          <button class="btn-amz-yellow" style="padding:10px 20px;" onclick="createSellerProduct()">Submit Product for Admin Approval</button>
+        </div>
+      `;
+      renderSelThumbs();
+
+      document.getElementById("selTab-list").innerHTML = `
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Photo</th><th>Product</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${myProds.slice(0, 60).map(p => `
+                <tr>
+                  <td><img src="${getProductImg(p, 0)}" style="width:44px;height:44px;object-fit:cover;background:#F7F7F7;border-radius:6px;" /></td>
+                  <td><strong>${esc(p.name)}</strong></td>
+                  <td>₹${p.price}</td>
+                  <td><span class="status-pill ${p.status === 'Approved' ? 'st-approved' : 'st-pending'}">${p.status}</span></td>
+                  <td><button class="btn btn-danger btn-sm" onclick="products=products.filter(x=>x.id!==${p.id});saveStore('vy6_products',products);renderSeller();">Delete</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("selTab-orders").innerHTML = `
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Item</th><th>Payout</th><th>Status</th></tr></thead>
+            <tbody>
+              ${mySales.map(i => `
+                <tr>
+                  <td><strong>${i.oid}</strong></td>
+                  <td>${esc(i.name)} x${i.qty}</td>
+                  <td style="color:var(--success);font-weight:700;">₹${i.sellerNetAmt}</td>
+                  <td>
+                    <select onchange="updOrdSt('${i.oid}', this.value)" style="padding:4px;border-radius:6px;">
+                      ${["Order Placed", "Shipped", "Delivered"].map(st => `<option ${i.st === st ? 'selected' : ''}>${st}</option>`).join("")}
+                    </select>
+                  </td>
+                </tr>
+              `).join("") || `<tr><td colspan="4">No orders yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("selTab-earnings").innerHTML = `
+        <div class="panel">
+          <h3>Payout Summary</h3>
+          <p style="margin-top:6px;font-size:13px;">Registered UPI: <strong>${esc(s.upi)}</strong> &bull; Net Earnings: <strong style="color:var(--success);">₹${net.toLocaleString("en-IN")}</strong></p>
+        </div>
+      `;
+    }
+
+    function handleSellerPhotoUpload(ev) {
+      Array.from(ev.target.files || []).slice(0, 4).forEach(f => {
+        const r = new FileReader();
+        r.onload = (e) => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement("canvas");
+            const max = 600;
+            let w = im.width, h = im.height;
+            if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+            c.width = w; c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#F7F7F7"; ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(im, 0, 0, w, h);
+            sellerUploadedImgs.push(c.toDataURL("image/jpeg", 0.82));
+            renderSelThumbs();
+          };
+          im.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      });
+    }
+    function renderSelThumbs() {
+      const box = document.getElementById("selPhotoPreview");
+      if (box) box.innerHTML = sellerUploadedImgs.map((u, idx) => `<img src="${u}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" onclick="sellerUploadedImgs.splice(${idx},1);renderSelThumbs();" />`).join("");
+    }
+    function createSellerProduct() {
+      const s = sellers.find(x => x.id === sellerSession);
+      const name = document.getElementById("newPName").value.trim();
+      const category = document.getElementById("newPCat").value;
+      const condition = document.getElementById("newPCond").value;
+      const price = parseFloat(document.getElementById("newPPrice").value);
+      const mrp = parseFloat(document.getElementById("newPMrp").value) || price;
+      const stock = parseInt(document.getElementById("newPStock").value, 10) || 10;
+      const url = document.getElementById("newPUrl").value.trim();
+      const description = document.getElementById("newPDesc").value.trim() || name;
+      if (!name || !price) return toast("Title and price required");
+
+      const tile = CATEGORY_TILES.find(c => c.name === category) || CATEGORY_TILES[1];
+      const imgs = [...sellerUploadedImgs];
+      if (url) imgs.unshift(url);
+      if (!imgs.length) imgs.push(tile.img);
+
+      products.unshift({
+        id: Date.now(), sellerId: s.id, sellerName: s.storeName, name, subtitle: description, category,
+        condition, keywords: `${name} ${category} ${condition}`, price, mrp,
+        rating: 4.5, reviewsCount: "120", boughtText: "New Launch",
+        colorsText: condition === "Second Hand" ? "♻️ Pre-Owned Verified" : "+2 options",
+        stock, status: "Pending", images: imgs, description
+      });
+      sellerUploadedImgs = [];
+      saveStore("vy6_products", products);
+      toast("Product submitted for Admin approval!");
+      renderSeller();
+    }
+    function updOrdSt(oid, st) {
+      const o = orders.find(x => x.id === oid);
+      if (o) { o.orderStatus = st; saveStore("vy6_orders", orders); toast("Status updated"); }
+    }
+
+    /* Admin Dashboard */
+    function unlockAdm() {
+      const pin = document.getElementById("admPinBox").value.trim();
+      if (sha256Pure(pin) !== (cfg.adminPinHash || DEFAULT_PIN_HASH)) return toast("Incorrect PIN! Default is 1234");
+      admOpen = true;
+      document.getElementById("admPinBox").value = "";
+      renderAdmin();
+    }
+    function resetAdmPin() {
+      cfg.adminPinHash = DEFAULT_PIN_HASH;
+      saveStore("vy6_cfg", cfg);
+      document.getElementById("admPinBox").value = "1234";
+      toast("PIN reset to 1234");
+    }
+    function switchAdmTab(t, btn) {
+      document.querySelectorAll("#admMainCard .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["sellers", "products", "comm", "orders", "cloud"].forEach(x => document.getElementById(`admTab-${x}`).style.display = x === t ? "block" : "none");
+    }
+    function renderAdmin() {
+      document.getElementById("admLockCard").style.display = admOpen ? "none" : "block";
+      document.getElementById("admMainCard").style.display = admOpen ? "block" : "none";
+      if (!admOpen) return;
+
+      const gmv = orders.reduce((s, o) => s + o.total, 0);
+      const comm = orders.reduce((s, o) => s + (o.adminCommissionTotal || 0), 0);
+      document.getElementById("admKpiGrid").innerHTML = `
+        <div class="kpi-card"><span>Marketplace GMV</span><h3>₹${gmv.toLocaleString("en-IN")}</h3></div>
+        <div class="kpi-card"><span>Admin Commission</span><h3 style="color:var(--success);">₹${comm.toLocaleString("en-IN")}</h3></div>
+        <div class="kpi-card"><span>Sellers</span><h3>${sellers.length}</h3></div>
+        <div class="kpi-card"><span>Catalog Products</span><h3>${products.length}</h3></div>
+      `;
+
+      document.getElementById("admTab-sellers").innerHTML = `
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Store</th><th>Owner</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${sellers.map(s => `
+                <tr>
+                  <td><strong>${esc(s.storeName)}</strong></td>
+                  <td>${esc(s.ownerName)} (${esc(s.email)})</td>
+                  <td><span class="status-pill ${s.status === 'Approved' ? 'st-approved' : 'st-pending'}">${s.status}</span></td>
+                  <td>
+                    <button class="btn btn-success btn-sm" onclick="s.status='Approved';saveStore('vy6_sellers',sellers);renderAdmin();">Approve</button>
+                    <button class="btn btn-danger btn-sm" onclick="s.status='Suspended';saveStore('vy6_sellers',sellers);renderAdmin();">Suspend</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("admTab-products").innerHTML = `
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Photo</th><th>Product</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${products.slice(0, 70).map(p => `
+                <tr>
+                  <td><img src="${getProductImg(p, 0)}" style="width:44px;height:44px;object-fit:cover;background:#F7F7F7;border-radius:6px;" /></td>
+                  <td><strong>${esc(p.name)}</strong><br/><small>${esc(p.category)}</small></td>
+                  <td>₹${p.price}</td>
+                  <td><span class="status-pill ${p.status === 'Approved' ? 'st-approved' : 'st-pending'}">${p.status}</span></td>
+                  <td>
+                    <button class="btn btn-success btn-sm" onclick="p.status='Approved';saveStore('vy6_products',products);renderAdmin();">Approve</button>
+                    <button class="btn btn-danger btn-sm" onclick="p.status='Rejected';saveStore('vy6_products',products);renderAdmin();">Reject</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("admTab-comm").innerHTML = `
+        <div class="panel">
+          <div class="form-grid">
+            <div class="field"><label>Commission (%)</label><input type="number" id="setC" value="${cfg.commissionPercent}" /></div>
+            <div class="field"><label>UPI ID</label><input type="text" id="setU" value="${esc(cfg.upiId)}" /></div>
+            <div class="field"><label>Razorpay Key ID</label><input type="text" id="setR" value="${esc(cfg.razorpayKey)}" placeholder="rzp_live_..." /></div>
+          </div>
+          <button class="btn btn-primary" onclick="cfg.commissionPercent=parseFloat(document.getElementById('setC').value)||0;cfg.upiId=document.getElementById('setU').value;cfg.razorpayKey=document.getElementById('setR').value;saveStore('vy6_cfg',cfg);toast('Saved!');">Save Settings</button>
+        </div>
+      `;
+
+      document.getElementById("admTab-orders").innerHTML = `
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              ${orders.map(o => `<tr><td><strong>${o.id}</strong></td><td>${esc(o.customerName)}</td><td>₹${o.total}</td><td>${o.orderStatus}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("admTab-cloud").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:8px;">Connect Firebase Cloud Database</h3>
+          <textarea id="fbJsonIn" rows="4" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;" placeholder='{"apiKey":"...","projectId":"..."}'>${cfg.firebaseConfig ? JSON.stringify(cfg.firebaseConfig) : ""}</textarea>
+          <button class="btn btn-accent" onclick="try{cfg.firebaseConfig=JSON.parse(document.getElementById('fbJsonIn').value);saveStore('vy6_cfg',cfg);connectCloud();toast('Cloud Connected!');}catch(e){toast('Invalid JSON');}">Connect Firebase</button>
+        </div>
+      `;
+    }
+
+    let cloudDb = null;
+    async function connectCloud() {
+      if (!cfg.firebaseConfig || !cfg.firebaseConfig.apiKey) return;
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+        const { getFirestore, doc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+        const app = initializeApp(cfg.firebaseConfig);
+        cloudDb = { db: getFirestore(app), doc, setDoc };
+        ["vy6_sellers", "vy6_customers", "vy6_products", "vy6_orders", "vy6_cfg"].forEach(col => {
+          onSnapshot(doc(cloudDb.db, "veyra_v6", col), (snap) => {
+            if (snap.exists() && snap.data().payload) {
+              const d = snap.data().payload;
+              safeSet(col, JSON.stringify(d));
+              if (col === "vy6_sellers") sellers = d;
+              if (col === "vy6_customers") customers = d;
+              if (col === "vy6_products") products = d;
+              if (col === "vy6_orders") orders = d;
+              if (col === "vy6_cfg") cfg = { ...DEFAULT_CFG, ...d };
+              refreshUI();
+            }
+          });
+        });
+      } catch (e) {}
+    }
+    async function pushToCloud(k, val) {
+      if (!cloudDb || !["vy6_sellers", "vy6_customers", "vy6_products", "vy6_orders", "vy6_cfg"].includes(k)) return;
+      try { await cloudDb.setDoc(cloudDb.doc(cloudDb.db, "veyra_v6", k), { payload: val }); } catch (e) {}
+    }
+
+    connectCloud();
+    refreshUI();
+  </script>
+</body>
+</html>
